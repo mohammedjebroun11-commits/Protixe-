@@ -743,7 +743,7 @@ function nextStep() {
   const L = cur.lesson;
   if (cur.practice) { addXp(0); nextGenExercise(); return; }
   cur.step++; cur.sel=null; cur.fill=''; cur.picked=[]; cur.solved=false;
-  if (cur.step >= 0 && cur.step < L.ex.length) cur.shuffled = shuffle(L.ex[cur.step].lines);
+  if (cur.step >= 0 && cur.step < L.ex.length) cur.shuffled = L.ex[cur.step].lines ? shuffle(L.ex[cur.step].lines) : [];
   renderLesson();
 }
 function shuffle(a) { return ord(a); }
