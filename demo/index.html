@@ -1003,7 +1003,11 @@ async function aiReply(q) {
     });
     const j = await r.json();
     $('chatLog').lastChild.remove();
-    botSay((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content) || (j.detail || 'API error'));
+    const apiMsg = (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content) || (j.message || j.detail || 'API error');
+    if (r.status===402) botSay(lang==='ar'
+      ? '🔑 المفتاح صحيح ولكن حسابك ف Mistral مفعّلش فيه الخطة المجانية. سير ل console.mistral.ai → Billing/Plan وفعّل "Free" plan (كيتطلب تأكيد رقم التيليفون).'
+      : '🔑 Key is valid but your Mistral account has no free plan activated. Go to console.mistral.ai → Billing/Plan and activate the Free plan.');
+    else botSay(apiMsg);
   } catch (e) {
     $('chatLog').lastChild.remove();
     botSay('⚠ '+(lang==='ar'?'ما قدرتش نوصل للـ API. تشيكي المفتاح ولا الأنترنيت.':'Could not reach the API. Check key or internet.'));
