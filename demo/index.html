@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>كودر — تعلم البرمجة</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #ffffff; --surface: #f4f2fb; --surface2: #ece9f7; --text: #1b1830;
+    --dim: #6e6a80; --primary: #6c5ce7; --primary-soft: #edeafe; --on-primary: #fff;
+    --success: #2fb37a; --success-soft: #e2f7ee; --danger: #e0455a; --danger-soft: #fbe6e9;
+    --gold: #f5a524; --border: #e5e2ef; --code-bg: #f0eef9; --code-text: #4a3fa3;
+  }
+  html.dark {
+    --bg: #121016; --surface: #1e1b24; --surface2: #2a2633; --text: #f2f0f7;
+    --dim: #a29db5; --primary: #8b7bff; --primary-soft: #2b2550; --on-primary: #fff;
+    --success: #4cd497; --success-soft: #1d3329; --danger: #ff7080; --danger-soft: #3a2027;
+    --gold: #ffc24d; --border: #2e2a3a; --code-bg: #241f31; --code-text: #b3a6ff;
+  }
+  body { font-family: -apple-system, 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; min-height: 100vh; display: flex; flex-direction: column; }
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+  code, .code, pre { direction: ltr; text-align: left; }
+  pre { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-text);
+        border-radius: 12px; padding: 14px; font-size: 15px; line-height: 1.7; overflow-x: auto; margin: 10px 0; white-space: pre; }
+
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+  h1 { font-size: 24px; font-weight: 900; }
+  .tagline { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .btns { display: flex; gap: 8px; }
+  .pill { width: 40px; height: 40px; border-radius: 20px; border: none; background: var(--primary-soft);
+          color: var(--primary); font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  .stats { display: flex; gap: 10px; margin-bottom: 14px; }
+  .stat { flex: 1; background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
+  .stat .n { font-size: 17px; font-weight: 800; margin-top: 2px; }
+  .stat .l { font-size: 10.5px; color: var(--dim); }
+  .stat.done { background: var(--success-soft); }
+  .goal-done { text-align: center; color: var(--success); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+
+  .welcome { background: var(--primary-soft); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+  .welcome b { font-size: 16px; display: block; margin-bottom: 6px; }
+  .welcome p { font-size: 13.5px; color: var(--dim); line-height: 1.7; }
+  .section { font-size: 19px; font-weight: 800; margin: 8px 0 12px; }
+
+  .path-card { display: flex; gap: 13px; background: var(--surface); border: 1px solid var(--border);
+               border-radius: 18px; padding: 15px; margin-bottom: 12px; cursor: pointer; }
+  .path-emoji { width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .path-info { flex: 1; }
+  .path-title { font-size: 16px; font-weight: 800; }
+  .path-desc { font-size: 12.5px; color: var(--dim); line-height: 1.6; margin: 3px 0 8px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--surface2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width .4s; }
+  .path-meta { font-size: 11.5px; color: var(--dim); margin-top: 5px; }
+
+  .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .exit { width: 36px; height: 36px; border-radius: 12px; border: none; background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .topbar .bar { flex: 1; }
+  .back { width: 40px; height: 40px; border-radius: 13px; border: none; background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; flex-shrink: 0; }
+
+  .lesson-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border);
+                border-radius: 16px; padding: 13px; margin-bottom: 10px; cursor: pointer; }
+  .lesson-row.locked { opacity: .5; cursor: not-allowed; }
+  .lesson-row.done-row { background: var(--success-soft); }
+  .dot { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; background: var(--surface2); }
+  .lesson-title { font-size: 15px; font-weight: 700; }
+  .lesson-meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .chapter-label { font-size: 12px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 10px; }
+
+  .lesson-h { font-size: 23px; font-weight: 900; margin: 8px 0 10px; }
+  .theory { font-size: 15.5px; line-height: 1.9; color: var(--dim); }
+  .spacer { flex: 1; min-height: 20px; }
+  .primary-btn { width: 100%; border: none; border-radius: 16px; padding: 16px; background: var(--primary);
+                 color: var(--on-primary); font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+  .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  .prompt { font-size: 17px; font-weight: 700; line-height: 1.8; margin-bottom: 14px; }
+  .opt { display: block; width: 100%; text-align: start; border: 2px solid var(--border); background: var(--surface);
+         color: var(--text); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+  .opt.sel { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.right { border-color: var(--success); background: var(--success-soft); }
+  .fill-box { background: var(--code-bg); border-radius: 12px; padding: 14px; margin-bottom: 4px; }
+  .fill-line { direction: ltr; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .fill-line:last-child { margin-bottom: 0; }
+  .fill-code { font-family: ui-monospace, monospace; font-size: 15px; color: var(--code-text); }
+  .fill-input { font-family: ui-monospace, monospace; font-size: 15px; border: 2px solid var(--primary); border-radius: 8px;
+                padding: 4px 10px; width: 100px; background: var(--bg); color: var(--text); direction: ltr; }
+  .arrange-answer { border: 2px dashed var(--border); border-radius: 12px; min-height: 88px; padding: 12px; margin-bottom: 12px; background: var(--surface); }
+  .arrange-answer .hint { color: var(--dim); font-style: italic; font-size: 13px; }
+  .code-line { font-family: ui-monospace, monospace; font-size: 14px; direction: ltr; text-align: left; padding: 3px 0; cursor: pointer; }
+  .pool-item { border: 1px solid var(--border); background: var(--primary-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .feedback { border-radius: 12px; padding: 14px; margin-top: 14px; }
+  .feedback.good { background: var(--success-soft); }
+  .feedback.bad { background: var(--danger-soft); }
+  .feedback .verdict { font-weight: 800; font-size: 15px; }
+  .feedback .explain { color: var(--dim); font-size: 13.5px; margin-top: 4px; line-height: 1.7; }
+  .good-c { color: var(--success); } .bad-c { color: var(--danger); }
+
+  .done-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .done-emoji { font-size: 60px; }
+  .done-title { font-size: 25px; font-weight: 900; }
+  .done-xp { color: var(--gold); font-size: 17px; font-weight: 800; }
+  .done-btn { border: none; border-radius: 16px; padding: 14px 44px; background: var(--primary); color: var(--on-primary); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div id="home" class="screen active">
+    <div class="header">
+      <div><h1 id="appTitle"></h1><div class="tagline" id="tagline"></div></div>
+      <div class="btns">
+        <button class="pill" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="pill" id="themeBtn" onclick="toggleTheme()">🌓</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div>🔥</div><div class="n" id="streakN">0</div><div class="l" id="streakL"></div></div>
+      <div class="stat"><div>⚡</div><div class="n" id="xpN">0</div><div class="l" id="xpL"></div></div>
+      <div class="stat" id="goalStat"><div id="goalIcon">🎯</div><div class="n">1</div><div class="l" id="goalL"></div></div>
+    </div>
+    <div class="goal-done" id="goalDone" style="display:none"></div>
+    <div class="welcome" id="welcome">
+      <b id="wTitle"></b><p id="wBody"></p>
+    </div>
+    <div class="section" id="pathsTitle"></div>
+    <div id="pathsList"></div>
+  </div>
+
+  <div id="path" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="go('home')">←</button>
+      <h1 id="pathTitle" style="font-size:20px"></h1>
+    </div>
+    <div id="chapters"></div>
+  </div>
+
+  <div id="lesson" class="screen">
+    <div class="topbar">
+      <button class="exit" onclick="confirmExit()">✕</button>
+      <div class="bar"><div class="bar-fill" id="lessonBar" style="background:var(--primary)"></div></div>
+    </div>
+    <div id="lessonBody"></div>
+  </div>
+
+</div>
+<script>
+const CUR = {
+  python: {
+    emoji: '🐍', color: '#3776AB',
+    title: { ar: 'بايثون من الصفر', en: 'Python from Zero' },
+    desc: { ar: 'أول خطواتك ف برمجة: المتغيرات، الشروط، والحلقات.', en: 'Your first steps: variables, conditionals, and loops.' },
+    chapters: [
+      { title: { ar: 'الأساسيات', en: 'Basics' }, lessons: [
+        { id: 'py-hello', title: { ar: 'أول برنامج', en: 'Your first program' },
+          theory: { ar: 'ف بايثون كنستعملو الدالة print() باش نطبعو نص على الشاشة. النص كيتكتب بين علامتي تنصيص.',
+                    en: 'In Python you use the print() function to show text on the screen. Text goes inside quotes.' },
+          code: 'print("Hello, world!")',
+          ex: [
+            { k: 'mcq', q: { ar: 'أشمن دالة كنستعملو باش نطبعو نص؟', en: 'Which function prints text?' },
+              opts: [['print()','print()'],['say()','say()'],['show()','show()'],['echo()','echo()']], a: 0,
+              why: { ar: 'print() هي الدالة الرسمية ف بايثون للطباعة.', en: 'print() is the standard Python function for output.' } },
+            { k: 'fill', q: { ar: 'عمّر الفراغ باش تطبع السلام:', en: 'Fill the blank to print the greeting:' },
+              lines: ['___("Salam!")'], a: 'print',
+              why: { ar: 'كنعيطو على print مع النص بين تنصيص.', en: 'We call print with the text in quotes.' } },
+            { k: 'arr', q: { ar: 'رتّب السطور باش يحول البرنامج 2 فهرنهايت ل سيلزيوس و يطبعها.', en: 'Arrange the lines to convert 2 Fahrenheit to Celsius and print it.' },
+              lines: ['fahrenheit = 2', 'celsius = (fahrenheit - 32) * 5 / 9', 'print(celsius)'],
+              why: { ar: 'أولاً كنخزنو القيمة، من بعد كنحسبو، وف الأخير كنطبعو.', en: 'First store the value, then compute, then print.' } }
+          ] },
+        { id: 'py-vars', title: { ar: 'المتغيرات', en: 'Variables' },
+          theory: { ar: 'المتغير كيشوف ل قيمة باش نستعملوها من بعد. ف بايثون ما كنحتاجوش نحددو النوع.',
+                    en: 'A variable stores a value so you can use it later. In Python you never declare a type.' },
+          code: 'name = "Amine"\nage = 25',
+          ex: [
+            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'x = 5\nx = x + 3\nprint(x)',
+              opts: [['8','8'],['5','5'],['3','3'],['53','53']], a: 0,
+              why: { ar: 'x بدات ب 5 ومن بعد ولات 5+3=8.', en: 'x starts at 5, then becomes 5+3=8.' } },
+            { k: 'fill', q: { ar: 'عمّر الفراغ باش تكمل المتغير:', en: 'Fill the blank to complete the variable:' },
+              lines: ['city = ___"Rabat"'], a: '"',
+              why: { ar: 'النص خاصو يكتب بين علامتي تنصيص.', en: 'Text must be wrapped in quotes.' } }
+          ] },
+        { id: 'py-if', title: { ar: 'الشروط if', en: 'Conditionals' },
+          theory: { ar: 'جملة if كتنفذ كود غير إلى كان الشرط صحيح. ف بايثون المسافة البادئة إجبارية.',
+                    en: 'An if statement runs code only when its condition is true. Indentation is required in Python.' },
+          code: 'age = 20\nif age >= 18:\n    print("Adult")',
+          ex: [
+            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'x = 10\nif x > 5:\n    print("big")\nelse:\n    print("small")',
+              opts: [['big','big'],['small','small'],['big small','big small'],['والو','Nothing']], a: 0,
+              why: { ar: '10 > 5 صحيح، إذن كيتنفذ فرع if.', en: '10 > 5 is true, so the if branch runs.' } },
+            { k: 'arr', q: { ar: 'رتّب السطور باش يكون برنامج صحيح:', en: 'Arrange the lines into a valid program:' },
+              lines: ['score = 80', 'if score >= 60:', '    print("Pass")'],
+              why: { ar: 'أولاً المتغير، من بعد الشرط، ومن بعد السطر اللي كيتنفذ بمسافة بادئة.', en: 'Variable first, then the condition, then the indented body.' } }
+          ] },
+        { id: 'py-loops', title: { ar: 'الحلقات loops', en: 'Loops' },
+          theory: { ar: 'حلقة for كتكرر كود على عناصر ديال تسلسل، بحال range.', en: 'A for loop repeats code over the items of a sequence, like range.' },
+          code: 'for i in range(3):\n    print(i)',
+          ex: [
+            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'for i in range(2):\n    print(i)',
+              opts: [['0 ثم 1','0 then 1'],['1 ثم 2','1 then 2'],['0 ثم 1 ثم 2','0 then 1 then 2'],['2','2']], a: 0,
+              why: { ar: 'range(2) كيعطي 0 و 1 — الأخير مستثنى.', en: 'range(2) yields 0 and 1 — the end is exclusive.' } },
+            { k: 'fill', q: { ar: 'عمّر الفراغ باش تطبع 5 مرات:', en: 'Fill the blank to print 5 times:' },
+              lines: ['for i in ___(5):', '    print("hi")'], a: 'range',
+              why: { ar: 'range(5) كيعطي التسلسل 0..4.', en: 'range(5) produces 0..4.' } }
+          ] }
+      ] }
+    ]
+  },
+  web: {
+    emoji: '🌐', color: '#E34F26',
+    title: { ar: 'HTML و CSS', en: 'HTML & CSS' },
+    desc: { ar: 'ابنِ أول صفحة ويب ليك: الهيكلة ب HTML والتصميم ب CSS.', en: 'Build your first web page: structure with HTML, style with CSS.' },
+    chapters: [
+      { title: { ar: 'أساسيات HTML', en: 'HTML basics' }, lessons: [
+        { id: 'html-tags', title: { ar: 'الوسوم tags', en: 'Tags' },
+          theory: { ar: 'HTML كيتكون من وسوم بحال <p> للفقرة و <h1> للعنوان الكبير. كل وسم عندو بداية ونهاية.',
+                    en: 'HTML is made of tags like <p> for a paragraph and <h1> for a big heading. Tags open and close.' },
+          code: '<h1>My page</h1>\n<p>Salam, world!</p>',
+          ex: [
+            { k: 'mcq', q: { ar: 'أشمن وسم كنستعملو للعنوان الأكبر؟', en: 'Which tag is the biggest heading?' },
+              opts: [['<h1>','<h1>'],['<h6>','<h6>'],['<big>','<big>'],['<title>','<title>']], a: 0,
+              why: { ar: '<h1> هو أعلى مستوى عنوان، و <h6> الأصغر.', en: '<h1> is the top heading level; <h6> the smallest.' } },
+            { k: 'fill', q: { ar: 'عمّر الفراغ باش تسد الفقرة:', en: 'Fill the blank to close the paragraph:' },
+              lines: ['<p>Salam</___>'], a: 'p',
+              why: { ar: 'الوسم كيتسد ب نفس الاسم: </p>.', en: 'A tag closes with its own name: </p>.' } }
+          ] },
+        { id: 'css-colors', title: { ar: 'CSS: الألوان', en: 'CSS: colors' },
+          theory: { ar: 'CSS كيصمم الصفحة. خاصية color كتغير لون النص، و background لون الخلفية.',
+                    en: 'CSS styles the page. The color property sets text color, background sets the backdrop.' },
+          code: 'h1 {\n  color: purple;\n}',
+          ex: [
+            { k: 'mcq', q: { ar: 'أشمن خاصية كتغير لون الخلفية؟', en: 'Which property changes the background?' },
+              opts: [['background-color','background-color'],['color','color'],['font-size','font-size'],['border','border']], a: 0,
+              why: { ar: 'background-color كتحدد لون الخلفية ديال العنصر.', en: 'background-color sets the element backdrop.' } },
+            { k: 'arr', q: { ar: 'رتّب قاعدة CSS صحيحة:', en: 'Arrange a valid CSS rule:' },
+              lines: ['p {', '  color: green;', '}'],
+              why: { ar: 'القاعدة: المحدد، ثم الأقواس بالمحتوى، ثم إغلاق القوس.', en: 'Selector, braces with declarations, then the closing brace.' } }
+          ] }
+      ] }
+    ]
+  }
+};
+const T = {
+  appName: { ar: 'كودر', en: 'Koodr' }, tagline: { ar: 'تعلّم البرمجة ف 5 دقايق ف اليوم', en: 'Learn to code 5 minutes a day' },
+  streak: { ar: 'سلسلة الأيام', en: 'Day streak' }, xp: { ar: 'نقطة', en: 'XP' }, dailyGoal: { ar: 'الهدف اليومي', en: 'Daily goal' },
+  dailyDone: { ar: 'كمّلت الهدف اليومي! 🎉', en: 'Daily goal complete! 🎉' },
+  welcomeT: { ar: 'مرحبا بيك ف كودر 👋', en: 'Welcome to Koodr 👋' },
+  welcomeB: { ar: 'دروس قصيرة وتفاعلية باش تتعلم البرمجة من الصفر. اختار المسار اللي بغيت وبدا!', en: 'Bite-sized interactive lessons to take you from zero to coder. Pick a path and start!' },
+  paths: { ar: 'المسارات', en: 'Paths' }, start: { ar: 'بدا', en: 'Start' }, next: { ar: 'التالي', en: 'Next' },
+  finish: { ar: 'سالي', en: 'Finish' }, good: { ar: 'مزيان! ✅', en: 'Correct! ✅' }, bad: { ar: 'ماشي هكاك ❌', en: 'Not quite ❌' },
+  lessonDone: { ar: 'كمّلت الدرس!', en: 'Lesson complete!' }, xpEarned: { ar: 'ربحت', en: 'You earned' },
+  backHome: { ar: 'رجع للرئيسية', en: 'Back home' }, progress: { ar: 'التقدم', en: 'Progress' },
+  exercises: { ar: 'تمارين', en: 'exercises' }, chapter: { ar: 'فصل', en: 'Chapter' },
+  arrangeHint: { ar: 'رتّب السطور…', en: 'Arrange the lines…' }, leave: { ar: 'واش بغيت تخرج من الدرس؟', en: 'Leave this lesson?' },
+  yes: { ar: 'خرج', en: 'Leave' }, no: { ar: 'بقا', en: 'Stay' }
+};
+
+let lang = localStorage.getItem('koodr-lang') || 'ar';
+let completed = JSON.parse(localStorage.getItem('koodr-done') || '[]');
+let xp = +(localStorage.getItem('koodr-xp') || 0);
+let streak = +(localStorage.getItem('koodr-streak') || 0);
+let lastDay = localStorage.getItem('koodr-day') || '';
+let cur = { path: null, lesson: null, step: -1, solved: false, sel: null, fill: '', picked: [], shuffled: [] };
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const todayStr = () => new Date().toISOString().slice(0, 10);
+
+function save() {
+  localStorage.setItem('koodr-lang', lang);
+  localStorage.setItem('koodr-done', JSON.stringify(completed));
+  localStorage.setItem('koodr-xp', xp);
+  localStorage.setItem('koodr-streak', streak);
+  localStorage.setItem('koodr-day', lastDay);
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('langBtn').textContent = lang === 'ar' ? 'EN' : 'ع';
+  renderHome();
+}
+
+function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); }
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+  localStorage.setItem('koodr-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+}
+if (localStorage.getItem('koodr-theme') === 'dark') document.documentElement.classList.add('dark');
+
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('' + name).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderHome() {
+  $('appTitle').textContent = T.appName[lang];
+  $('tagline').textContent = T.tagline[lang];
+  $('streakN').textContent = streak; $('streakL').textContent = T.streak[lang];
+  $('xpN').textContent = xp; $('xpL').textContent = T.xp[lang];
+  $('goalL').textContent = T.dailyGoal[lang];
+  const goalDone = lastDay === todayStr();
+  $('goalStat').classList.toggle('done', goalDone);
+  $('goalIcon').textContent = goalDone ? '✅' : '🎯';
+  $('goalDone').style.display = goalDone ? 'block' : 'none';
+  if (goalDone) $('goalDone').textContent = T.dailyDone[lang];
+  $('welcome').style.display = completed.length ? 'none' : 'block';
+  $('wTitle').textContent = T.welcomeT[lang]; $('wBody').textContent = T.welcomeB[lang];
+  $('pathsTitle').textContent = T.paths[lang];
+  $('pathsList').innerHTML = Object.entries(CUR).map(([id, p]) => {
+    const total = p.chapters.reduce((n, c) => n + c.lessons.length, 0);
+    const done = p.chapters.flatMap(c => c.lessons).filter(l => completed.includes(id + '/' + l.id)).length;
+    return `<div class="path-card" onclick="openPath('${id}')">
+      <div class="path-emoji" style="background:${p.color}22">${p.emoji}</div>
+      <div class="path-info">
+        <div class="path-title">${p.title[lang]}</div>
+        <div class="path-desc">${p.desc[lang]}</div>
+        <div class="bar"><div class="bar-fill" style="background:${p.color};width:${total ? done / total * 100 : 0}%"></div></div>
+        <div class="path-meta">${T.progress[lang]}: ${done}/${total}</div>
+      </div></div>`;
+  }).join('');
+}
+
+function lessonOrder(pid) { return CUR[pid].chapters.flatMap(c => c.lessons.map(l => l.id)); }
+
+function openPath(pid) {
+  cur.path = pid;
+  const p = CUR[pid];
+  $('pathTitle').textContent = p.emoji + ' ' + p.title[lang];
+  const order = lessonOrder(pid);
+  $('chapters').innerHTML = p.chapters.map((c, ci) => {
+    const rows = c.lessons.map(l => {
+      const key = pid + '/' + l.id;
+      const done = completed.includes(key);
+      const idx = order.indexOf(l.id);
+      const unlocked = idx === 0 || completed.includes(pid + '/' + order[idx - 1]);
+      return `<div class="lesson-row ${done ? 'done-row' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `openLesson('${l.id}')` : ''}">
+        <div class="dot" style="background:${done ? 'var(--success)' : unlocked ? 'var(--primary-soft)' : 'var(--surface2)'}">${done ? '✓' : unlocked ? '▶' : '🔒'}</div>
+        <div><div class="lesson-title">${l.title[lang]}</div>
+        <div class="lesson-meta">${l.ex.length} ${T.exercises[lang]} · +20 XP</div></div></div>`;
+    }).join('');
+    return `<div class="chapter-label">${T.chapter[lang]} ${ci + 1} · ${c.title[lang]}</div>${rows}`;
+  }).join('');
+  go('path');
+}
+
+function shuffle(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+
+function openLesson(lid) {
+  cur.lesson = CUR[cur.path].chapters.flatMap(c => c.lessons).find(l => l.id === lid);
+  cur.step = -1; cur.solved = false;
+  renderLesson();
+  go('lesson');
+}
+
+function confirmExit() {
+  if (confirm(T.leave[lang])) { renderHome(); go('home'); }
+}
+
+function lessonBar() {
+  const n = cur.lesson.ex.length;
+  const pct = cur.step < 0 ? 0.05 : cur.step >= n ? 1 : (cur.step + 1) / (n + 1);
+  $('lessonBar').style.width = (pct * 100) + '%';
+}
+
+function renderLesson() {
+  lessonBar();
+  const L = cur.lesson;
+  if (cur.step >= L.ex.length) { renderDone(); return; }
+  if (cur.step < 0) {
+    $('lessonBody').innerHTML = `
+      <div class="lesson-h">${L.title[lang]}</div>
+      <div class="theory">${L.theory[lang]}</div>
+      ${L.code ? `<pre>${esc(L.code)}</pre>` : ''}
+      <div class="spacer"></div>
+      <button class="primary-btn" onclick="nextStep()">${T.start[lang]}</button>`;
+    return;
+  }
+  const ex = L.ex[cur.step];
+  let body = `<div class="prompt">${ex.q[lang]}</div>` + (ex.code ? `<pre>${esc(ex.code)}</pre>` : '');
+  if (ex.k === 'mcq') {
+    body += ex.opts.map((o, i) =>
+      `<button class="opt ${cur.sel === i ? 'sel' : ''}" onclick="pickMcq(${i})">${esc(o[lang])}</button>`).join('');
+  } else if (ex.k === 'fill') {
+    body += `<div class="fill-box">` + ex.lines.map(line => {
+      const parts = line.split('___');
+      return `<div class="fill-line"><span class="fill-code">${esc(parts[0] || '')}</span>` +
+        `<input class="fill-input" id="fillIn" value="${esc(cur.fill)}" oninput="cur.fill=this.value" ${cur.solved ? 'disabled' : ''}>` +
+        `<span class="fill-code">${esc(parts[1] || '')}</span></div>`;
+    }).join('') + `</div>`;
+  } else {
+    const remaining = cur.shuffled.filter(l => !cur.picked.includes(l));
+    body += `<div class="arrange-answer">` +
+      (cur.picked.length ? cur.picked.map((line, i) =>
+        `<div class="code-line" onclick="unpick(${i})">${esc(line)}</div>`).join('')
+        : `<div class="hint">${T.arrangeHint[lang]}</div>`) + `</div>` +
+      remaining.map(l => `<div class="pool-item"><div class="code-line" onclick="pickLine('${esc(l).replace(/'/g, "\\'")}')">${esc(l)}</div></div>`).join('');
+  }
+  if (cur.solved) {
+    const ok = cur.judge === 'good';
+    body += `<div class="feedback ${ok ? 'good' : 'bad'}"><div class="verdict ${ok ? 'good-c' : 'bad-c'}">${ok ? T.good[lang] : T.bad[lang]}</div>
+             <div class="explain">${ex.why[lang]}</div></div>`;
+  }
+  body += `<button class="primary-btn" id="checkBtn" onclick="checkEx()">${cur.solved ? (cur.step + 1 < L.ex.length ? T.next[lang] : T.finish[lang]) : (lang === 'ar' ? 'تحقق' : 'Check')}</button>`;
+  $('lessonBody').innerHTML = body;
+  updateCheckDisabled();
+}
+
+function updateCheckDisabled() {
+  const ex = cur.lesson.ex[cur.step];
+  if (!ex || cur.solved) return;
+  let dis = true;
+  if (ex.k === 'mcq') dis = cur.sel === null;
+  else if (ex.k === 'fill') dis = !cur.fill.trim();
+  else dis = cur.picked.length !== ex.lines.length;
+  const b = $('checkBtn'); if (b) b.disabled = dis;
+}
+
+function pickMcq(i) { if (cur.solved) return; cur.sel = i; renderLesson(); }
+function pickLine(line) { if (cur.solved) return; cur.picked.push(line); renderLesson(); }
+function unpick(i) { if (cur.solved) return; cur.picked.splice(i, 1); renderLesson(); }
+
+function judge() {
+  const ex = cur.lesson.ex[cur.step];
+  if (ex.k === 'mcq') return cur.sel === ex.a ? 'good' : 'bad';
+  if (ex.k === 'fill') return cur.fill.trim() === ex.a ? 'good' : 'bad';
+  return cur.picked.join('\n') === ex.lines.join('\n') ? 'good' : 'bad';
+}
+
+function checkEx() {
+  const ex = cur.lesson.ex[cur.step];
+  if (!cur.solved) {
+    cur.judge = judge();
+    if (ex.k === 'mcq' && cur.sel === null) return;
+    if (ex.k === 'fill' && !cur.fill.trim()) return;
+    if (ex.k === 'arr' && cur.picked.length !== ex.lines.length) return;
+    cur.solved = true;
+    if (cur.judge === 'good') cur.solvedGood = true; else cur.solvedGood = false;
+    renderLesson();
+  } else {
+    nextStep();
+  }
+}
+
+function nextStep() {
+  const L = cur.lesson;
+  if (cur.step < 0) { cur.step = 0; cur.sel = null; cur.fill = ''; cur.picked = []; cur.solved = false; cur.shuffled = shuffle(L.ex[0].lines); renderLesson(); return; }
+  cur.step++;
+  cur.sel = null; cur.fill = ''; cur.picked = []; cur.solved = false;
+  if (cur.step < L.ex.length) cur.shuffled = shuffle(L.ex[cur.step].lines);
+  renderLesson();
+}
+
+function renderDone() {
+  lessonBar();
+  const key = cur.path + '/' + cur.lesson.id;
+  if (!completed.includes(key)) completed.push(key);
+  xp += 20;
+  if (lastDay !== todayStr()) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    streak = lastDay === y.toISOString().slice(0, 10) ? streak + 1 : 1;
+    lastDay = todayStr();
+  }
+  save();
+  $('lessonBody').innerHTML = `<div class="done-wrap">
+    <div class="done-emoji">🎉</div>
+    <div class="done-title">${T.lessonDone[lang]}</div>
+    <div class="done-xp">${T.xpEarned[lang]} +20 ⚡</div>
+    <button class="done-btn" onclick="renderHome(); go('home')">${T.backHome[lang]}</button>
+  </div>`;
+}
+
+applyLang();
+</script>
+</body>
+</html>
