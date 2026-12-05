@@ -263,9 +263,9 @@ const T = {
   g1:{ar:'خدمة / مهنة',en:'Career / job'}, g2:{ar:'مشاريع ديالي',en:'My own projects'}, g3:{ar:'دراسة',en:'Studies'}, g4:{ar:'فضول',en:'Curiosity'},
   s1:{ar:'دروس قصيرة',en:'Short lessons'}, s2:{ar:'كتب الكود بيدك',en:'Writing code by hand'}, s3:{ar:'مشاريع حقيقية',en:'Real projects'},
   aiOn:{ar:'🤖 المساعد الذكي مفعل',en:'🤖 AI mode active'},
-  aiOff:{ar:'المساعد المحلي مفعل. زيد مفتاح Mistral API ف الإعدادات للذكاء الاصطناعي الكامل.',en:'Local helper active. Add a free Mistral API key in Settings for full AI.'},
+  aiOff:{ar:'🤖 مساعد ذكي مجاني مفعل بلا مفتاح. (اختياري: مفتاح Mistral فالإعدادات كيتطلب billing دابا).',en:'🤖 Free AI assistant active — no key needed. (Optional: a Mistral key in Settings now requires billing).'},
   aiKeyL:{ar:'مفتاح Mistral API (اختياري)',en:'Mistral API key (optional)'},
-  aiKeyH:{ar:'مجاني من console.mistral.ai — فعل به المساعد الذكي وشرح الأخطاء.',en:'Free from console.mistral.ai — unlocks the AI assistant and error explanations.'},
+  aiKeyH:{ar:'اختياري — كيتطلب تفعيل Billing ف console.mistral.ai. المساعد المجاني خدام بلا مفتاح.',en:'Optional — requires Billing activation at console.mistral.ai. The free AI works without a key.'},
   statsL:{ar:'إحصائياتك',en:'Your stats'}, accuracy:{ar:'نسبة الصحة',en:'Accuracy'}, answered:{ar:'أجوبة',en:'answers'},
   reset:{ar:'صفّر كلشي',en:'Reset everything'}, infPractice:{ar:'تمارين لا نهائية',en:'Infinite practice'},
   bank:{ar:'تمرين متاح',en:'exercises'},
@@ -555,7 +555,7 @@ function renderHome() {
     + '<div class="domain-card" onclick="openEditor(\'js\')"><div class="em">🟨</div><div class="t">'+T.editorT[lang]+' — JS</div><div class="d">JS console</div></div>'
     + '<div class="domain-card" onclick="openEditor(\'web\')"><div class="em">🌐</div><div class="t">'+T.editorT[lang]+' — HTML/CSS</div><div class="d">Live preview</div></div>'
     + '<div class="domain-card" onclick="openTerminal()"><div class="em">⌨️</div><div class="t">'+T.terminalT[lang]+'</div><div class="d">git · ssh · curl · python3</div></div>'
-    + '<div class="domain-card" onclick="openAI()"><div class="em">🤖</div><div class="t">'+T.aiT[lang]+'</div><div class="d">'+(S.aiKey?'Mistral AI':'Local helper')+'</div></div>'
+    + '<div class="domain-card" onclick="openAI()"><div class="em">🤖</div><div class="t">'+T.aiT[lang]+'</div><div class="d">'+(S.aiKey?'Mistral AI':'Free AI')+'</div></div>'
     + '<div class="domain-card" onclick="openPracticeFor(S.profile&&S.profile.domains&&S.profile.domains[0]||\'python\')"><div class="em">♾️</div><div class="t">'+T.infPractice[lang]+'</div><div class="d">'+totalBank.toLocaleString()+'+ '+T.bank[lang]+'</div></div>';
 }
 function badgesHtml() {
@@ -970,7 +970,7 @@ function botSay(t) { const d=document.createElement('div'); d.className='msg bot
 function sendChat() {
   const inp = $('chatIn'); const q = inp.value.trim(); if (!q) return;
   inp.value = ''; userSay(q);
-  if (S.aiKey) aiReply(q); else localReply(q);
+  aiReply(q);
 }
 function localReply(q) {
   const l = q.toLowerCase();
@@ -990,27 +990,50 @@ function localReply(q) {
     ? 'ما فهمتش مزيان 🤔 جرّب كلمة مفتاحية بحال: print، متغير، if، حلقة، git، ssh، خطأ… ولا فعل Mistral API باش نجاوب على أي شي.'
     : 'Did not catch that 🤔 Try a keyword like: print, variable, if, loop, git, ssh, error… or enable Mistral API to answer anything.');
 }
+async function freeAI(q) {
+  const lvl = (S.profile && S.profile.level != null) ? S.profile.level : 0;
+  const sys = lang==='ar'
+    ? 'أستاذ برمجة كيجاوب بالدارجة المغربية والعربية. شرح قصير وواضح مع أمثلة كود. مستوى التلميذ: '+lvl+' من 3. جاوب ف 6 أسطر على الأكثر.'
+    : 'A coding teacher. Short clear explanations with code examples, max 6 lines. Student level: '+lvl+' of 3.';
+  const url = 'https://text.pollinations.ai/' + encodeURIComponent(sys + '\n\n' + q) + '?model=openai';
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('free-ai ' + r.status);
+  const t = await r.text();
+  if (!t || !t.trim()) throw new Error('free-ai empty');
+  return t.trim();
+}
 async function aiReply(q) {
   botSay('…');
-  const sysMsg = lang==='ar'
-    ? 'أستاذ برمجة بالدارجة المغربية والعربية. شرح قصير وواضح مع أمثلة كود. تلميذك مستوى '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.'
-    : 'A coding teacher. Short clear explanations with code examples. Student level: '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.';
+  if (S.aiKey) {
+    const sysMsg = lang==='ar'
+      ? 'أستاذ برمجة بالدارجة المغربية والعربية. شرح قصير وواضح مع أمثلة كود. تلميذك مستوى '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.'
+      : 'A coding teacher. Short clear explanations with code examples. Student level: '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.';
+    try {
+      const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+S.aiKey },
+        body: JSON.stringify({ model:'mistral-small-latest', messages:[{role:'system',content:sysMsg},{role:'user',content:q}], max_tokens:600 })
+      });
+      const j = await r.json();
+      $('chatLog').lastChild.remove();
+      const apiMsg = (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content) || (j.message || j.detail || 'API error');
+      if (r.status===402) { botSay(lang==='ar'
+        ? '🔑 المفتاح صحيح ولكن حسابك ف Mistral بلا billing. كنعاودو بالمساعد المجاني…'
+        : '🔑 Key valid but no Mistral billing. Retrying with the free assistant…'); freeReply(q); return; }
+      botSay(apiMsg);
+      return;
+    } catch (e) { /* fall through to free AI */ }
+  }
+  freeReply(q);
+}
+async function freeReply(q) {
   try {
-    const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+S.aiKey },
-      body: JSON.stringify({ model:'mistral-small-latest', messages:[{role:'system',content:sysMsg},{role:'user',content:q}], max_tokens:600 })
-    });
-    const j = await r.json();
+    const t = await freeAI(q);
     $('chatLog').lastChild.remove();
-    const apiMsg = (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content) || (j.message || j.detail || 'API error');
-    if (r.status===402) botSay(lang==='ar'
-      ? '🔑 المفتاح صحيح ولكن حسابك ف Mistral مفعّلش فيه الخطة المجانية. سير ل console.mistral.ai → Billing/Plan وفعّل "Free" plan (كيتطلب تأكيد رقم التيليفون).'
-      : '🔑 Key is valid but your Mistral account has no free plan activated. Go to console.mistral.ai → Billing/Plan and activate the Free plan.');
-    else botSay(apiMsg);
+    botSay(t);
   } catch (e) {
     $('chatLog').lastChild.remove();
-    botSay('⚠ '+(lang==='ar'?'ما قدرتش نوصل للـ API. تشيكي المفتاح ولا الأنترنيت.':'Could not reach the API. Check key or internet.'));
+    localReply(q);
   }
 }
 function openPractice() { openPracticeFor((S.profile&&S.profile.domains&&S.profile.domains[0])||'python'); }
