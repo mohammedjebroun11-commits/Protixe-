@@ -3,140 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>كودر — تعلم البرمجة</title>
+<title>كودر — منصة تعلم البرمجة بالذكاء الاصطناعي</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #ffffff; --surface: #f4f2fb; --surface2: #ece9f7; --text: #1b1830;
-    --dim: #6e6a80; --primary: #6c5ce7; --primary-soft: #edeafe; --on-primary: #fff;
-    --success: #2fb37a; --success-soft: #e2f7ee; --danger: #e0455a; --danger-soft: #fbe6e9;
-    --gold: #f5a524; --border: #e5e2ef; --code-bg: #f0eef9; --code-text: #4a3fa3;
+    --bg:#fff; --surface:#f4f2fb; --surface2:#ece9f7; --text:#1b1830; --dim:#6e6a80;
+    --primary:#6c5ce7; --primary-soft:#edeafe; --on-primary:#fff; --success:#2fb37a;
+    --success-soft:#e2f7ee; --danger:#e0455a; --danger-soft:#fbe6e9; --gold:#f5a524;
+    --border:#e5e2ef; --code-bg:#f0eef9; --code-text:#4a3fa3; --term-bg:#16131d; --term-text:#d3fce9; --term-dim:#8a7fae;
   }
   html.dark {
-    --bg: #121016; --surface: #1e1b24; --surface2: #2a2633; --text: #f2f0f7;
-    --dim: #a29db5; --primary: #8b7bff; --primary-soft: #2b2550; --on-primary: #fff;
-    --success: #4cd497; --success-soft: #1d3329; --danger: #ff7080; --danger-soft: #3a2027;
-    --gold: #ffc24d; --border: #2e2a3a; --code-bg: #241f31; --code-text: #b3a6ff;
+    --bg:#121016; --surface:#1e1b24; --surface2:#2a2633; --text:#f2f0f7; --dim:#a29db5;
+    --primary:#8b7bff; --primary-soft:#2b2550; --on-primary:#fff; --success:#4cd497;
+    --success-soft:#1d3329; --danger:#ff7080; --danger-soft:#3a2027; --gold:#ffc24d;
+    --border:#2e2a3a; --code-bg:#241f31; --code-text:#b3a6ff; --term-bg:#0c0a10; --term-text:#d3fce9; --term-dim:#6f6690;
   }
-  body { font-family: -apple-system, 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-  .app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; min-height: 100vh; display: flex; flex-direction: column; }
-  .screen { display: none; flex: 1; flex-direction: column; }
-  .screen.active { display: flex; }
-  code, .code, pre { direction: ltr; text-align: left; }
-  pre { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-text);
-        border-radius: 12px; padding: 14px; font-size: 15px; line-height: 1.7; overflow-x: auto; margin: 10px 0; white-space: pre; }
-
-  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
-  h1 { font-size: 24px; font-weight: 900; }
-  .tagline { font-size: 12px; color: var(--dim); margin-top: 2px; }
-  .btns { display: flex; gap: 8px; }
-  .pill { width: 40px; height: 40px; border-radius: 20px; border: none; background: var(--primary-soft);
-          color: var(--primary); font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
-  .stats { display: flex; gap: 10px; margin-bottom: 14px; }
-  .stat { flex: 1; background: var(--surface); border-radius: 16px; padding: 12px 6px; text-align: center; }
-  .stat .n { font-size: 17px; font-weight: 800; margin-top: 2px; }
-  .stat .l { font-size: 10.5px; color: var(--dim); }
-  .stat.done { background: var(--success-soft); }
-  .goal-done { text-align: center; color: var(--success); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
-
-  .welcome { background: var(--primary-soft); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
-  .welcome b { font-size: 16px; display: block; margin-bottom: 6px; }
-  .welcome p { font-size: 13.5px; color: var(--dim); line-height: 1.7; }
-  .section { font-size: 19px; font-weight: 800; margin: 8px 0 12px; }
-
-  .path-card { display: flex; gap: 13px; background: var(--surface); border: 1px solid var(--border);
-               border-radius: 18px; padding: 15px; margin-bottom: 12px; cursor: pointer; }
-  .path-emoji { width: 54px; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
-  .path-info { flex: 1; }
-  .path-title { font-size: 16px; font-weight: 800; }
-  .path-desc { font-size: 12.5px; color: var(--dim); line-height: 1.6; margin: 3px 0 8px; }
-  .bar { height: 8px; border-radius: 4px; background: var(--surface2); overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 4px; transition: width .4s; }
-  .path-meta { font-size: 11.5px; color: var(--dim); margin-top: 5px; }
-
-  .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .exit { width: 36px; height: 36px; border-radius: 12px; border: none; background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; flex-shrink: 0; }
-  .topbar .bar { flex: 1; }
-  .back { width: 40px; height: 40px; border-radius: 13px; border: none; background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; flex-shrink: 0; }
-
-  .lesson-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border);
-                border-radius: 16px; padding: 13px; margin-bottom: 10px; cursor: pointer; }
-  .lesson-row.locked { opacity: .5; cursor: not-allowed; }
-  .lesson-row.done-row { background: var(--success-soft); }
-  .dot { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; background: var(--surface2); }
-  .lesson-title { font-size: 15px; font-weight: 700; }
-  .lesson-meta { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
-  .chapter-label { font-size: 12px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 10px; }
-
-  .lesson-h { font-size: 23px; font-weight: 900; margin: 8px 0 10px; }
-  .theory { font-size: 15.5px; line-height: 1.9; color: var(--dim); }
-  .spacer { flex: 1; min-height: 20px; }
-  .primary-btn { width: 100%; border: none; border-radius: 16px; padding: 16px; background: var(--primary);
-                 color: var(--on-primary); font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 14px; }
-  .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
-
-  .prompt { font-size: 17px; font-weight: 700; line-height: 1.8; margin-bottom: 14px; }
-  .opt { display: block; width: 100%; text-align: start; border: 2px solid var(--border); background: var(--surface);
-         color: var(--text); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
-  .opt.sel { border-color: var(--primary); background: var(--primary-soft); }
-  .opt.right { border-color: var(--success); background: var(--success-soft); }
-  .fill-box { background: var(--code-bg); border-radius: 12px; padding: 14px; margin-bottom: 4px; }
-  .fill-line { direction: ltr; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .fill-line:last-child { margin-bottom: 0; }
-  .fill-code { font-family: ui-monospace, monospace; font-size: 15px; color: var(--code-text); }
-  .fill-input { font-family: ui-monospace, monospace; font-size: 15px; border: 2px solid var(--primary); border-radius: 8px;
-                padding: 4px 10px; width: 100px; background: var(--bg); color: var(--text); direction: ltr; }
-  .arrange-answer { border: 2px dashed var(--border); border-radius: 12px; min-height: 88px; padding: 12px; margin-bottom: 12px; background: var(--surface); }
-  .arrange-answer .hint { color: var(--dim); font-style: italic; font-size: 13px; }
-  .code-line { font-family: ui-monospace, monospace; font-size: 14px; direction: ltr; text-align: left; padding: 3px 0; cursor: pointer; }
-  .pool-item { border: 1px solid var(--border); background: var(--primary-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
-  .feedback { border-radius: 12px; padding: 14px; margin-top: 14px; }
-  .feedback.good { background: var(--success-soft); }
-  .feedback.bad { background: var(--danger-soft); }
-  .feedback .verdict { font-weight: 800; font-size: 15px; }
-  .feedback .explain { color: var(--dim); font-size: 13.5px; margin-top: 4px; line-height: 1.7; }
-  .good-c { color: var(--success); } .bad-c { color: var(--danger); }
-
-  .done-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
-  .done-emoji { font-size: 60px; }
-  .done-title { font-size: 25px; font-weight: 900; }
-  .done-xp { color: var(--gold); font-size: 17px; font-weight: 800; }
-  .done-btn { border: none; border-radius: 16px; padding: 14px 44px; background: var(--primary); color: var(--on-primary); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+  body { font-family:-apple-system,'Segoe UI',Tahoma,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  .app { max-width:480px; margin:0 auto; padding:16px 16px 56px; min-height:100vh; display:flex; flex-direction:column; }
+  .screen { display:none; flex:1; flex-direction:column; }
+  .screen.active { display:flex; }
+  code,pre,.code,.mono { direction:ltr; text-align:left; }
+  pre { font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--code-bg); color:var(--code-text); border-radius:12px; padding:14px; font-size:15px; line-height:1.7; overflow-x:auto; margin:10px 0; white-space:pre; }
+  button { font-family:inherit; }
+  textarea { font-family:ui-monospace,Menlo,Consolas,monospace; direction:ltr; text-align:left; }
+  .header { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:14px; }
+  h1 { font-size:24px; font-weight:900; }
+  .tagline { font-size:12px; color:var(--dim); margin-top:2px; }
+  .btns { display:flex; gap:8px; }
+  .pill { width:40px; height:40px; border-radius:20px; border:none; background:var(--primary-soft); color:var(--primary); font-size:15px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .level-card { background:linear-gradient(135deg,var(--primary) 0%,#9b59f5 100%); color:#fff; border-radius:20px; padding:18px; margin-bottom:16px; }
+  .level-top { display:flex; justify-content:space-between; align-items:center; }
+  .level-name { font-size:20px; font-weight:900; }
+  .level-sub { font-size:12.5px; opacity:.85; margin-top:2px; }
+  .level-xp { text-align:center; }
+  .level-xp .big { font-size:24px; font-weight:900; }
+  .level-xp .sm { font-size:11px; opacity:.85; }
+  .level-bar { height:10px; background:rgba(255,255,255,.25); border-radius:5px; overflow:hidden; margin-top:12px; }
+  .level-bar div { height:100%; background:#fff; border-radius:5px; transition:width .5s; }
+  .badges { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .badge { background:rgba(255,255,255,.2); border-radius:10px; padding:5px 10px; font-size:12px; font-weight:700; }
+  .badge.off { opacity:.4; }
+  .section { font-size:18px; font-weight:800; margin:16px 0 12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .domain-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; cursor:pointer; }
+  .domain-card .em { font-size:24px; }
+  .domain-card .t { font-weight:800; font-size:14px; margin-top:6px; }
+  .domain-card .d { font-size:11px; color:var(--dim); margin-top:3px; line-height:1.5; }
+  .plan-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px; }
+  .plan-head { display:flex; align-items:center; gap:8px; font-weight:800; font-size:14px; }
+  .plan-head .ai-tag { font-size:10px; background:var(--primary-soft); color:var(--primary); padding:2px 8px; border-radius:8px; font-weight:800; }
+  .plan-step { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border); cursor:pointer; align-items:center; }
+  .plan-step:last-child { border-bottom:none; }
+  .step-dot { width:26px; height:26px; border-radius:50%; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; }
+  .step-txt { font-size:13.5px; font-weight:600; }
+  .step-sub { font-size:11px; color:var(--dim); }
+  .lesson-row { display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:13px; margin-bottom:10px; cursor:pointer; }
+  .lesson-row.locked { opacity:.5; cursor:not-allowed; }
+  .lesson-row.done-row { background:var(--success-soft); }
+  .dot { width:36px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; background:var(--surface2); }
+  .lesson-title { font-size:15px; font-weight:700; }
+  .lesson-meta { font-size:11.5px; color:var(--dim); margin-top:2px; }
+  .chapter-label { font-size:12px; font-weight:700; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; margin:14px 0 10px; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .exit,.back { width:36px; height:36px; border-radius:12px; border:none; background:var(--surface); color:var(--text); font-weight:800; cursor:pointer; flex-shrink:0; font-size:16px; }
+  .bar { height:10px; border-radius:5px; background:var(--surface2); overflow:hidden; flex:1; }
+  .bar-fill { height:100%; border-radius:5px; transition:width .4s; }
+  .lesson-h { font-size:23px; font-weight:900; margin:8px 0 10px; }
+  .theory { font-size:15.5px; line-height:1.9; color:var(--dim); }
+  .spacer { flex:1; min-height:20px; }
+  .primary-btn { width:100%; border:none; border-radius:16px; padding:16px; background:var(--primary); color:var(--on-primary); font-size:16px; font-weight:800; cursor:pointer; margin-top:14px; }
+  .primary-btn:disabled { opacity:.45; cursor:not-allowed; }
+  .ghost-btn { width:100%; border:2px solid var(--border); border-radius:16px; padding:14px; background:none; color:var(--text); font-size:14px; font-weight:700; cursor:pointer; margin-top:10px; }
+  .prompt { font-size:17px; font-weight:700; line-height:1.8; margin-bottom:14px; }
+  .opt { display:block; width:100%; text-align:start; border:2px solid var(--border); background:var(--surface); color:var(--text); border-radius:14px; padding:14px; font-size:15px; font-weight:600; cursor:pointer; margin-bottom:10px; }
+  .opt.sel { border-color:var(--primary); background:var(--primary-soft); }
+  .fill-box { background:var(--code-bg); border-radius:12px; padding:14px; }
+  .fill-line { direction:ltr; display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .fill-line:last-child { margin-bottom:0; }
+  .fill-code { font-family:ui-monospace,monospace; font-size:15px; color:var(--code-text); }
+  .fill-input { font-family:ui-monospace,monospace; font-size:15px; border:2px solid var(--primary); border-radius:8px; padding:4px 10px; width:110px; background:var(--bg); color:var(--text); direction:ltr; }
+  .arrange-answer { border:2px dashed var(--border); border-radius:12px; min-height:88px; padding:12px; margin-bottom:12px; background:var(--surface); }
+  .arrange-answer .hint { color:var(--dim); font-style:italic; font-size:13px; }
+  .code-line { font-family:ui-monospace,monospace; font-size:14px; direction:ltr; text-align:left; padding:3px 0; cursor:pointer; }
+  .pool-item { border:1px solid var(--border); background:var(--primary-soft); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .feedback { border-radius:12px; padding:14px; margin-top:14px; }
+  .feedback.good { background:var(--success-soft); }
+  .feedback.bad { background:var(--danger-soft); }
+  .feedback .verdict { font-weight:800; font-size:15px; }
+  .feedback .explain { color:var(--dim); font-size:13.5px; margin-top:4px; line-height:1.7; }
+  .good-c { color:var(--success); } .bad-c { color:var(--danger); }
+  .editor-wrap { border:2px solid var(--border); border-radius:14px; overflow:hidden; margin-top:12px; background:var(--code-bg); }
+  .editor-head { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .editor-head .fname { font-family:ui-monospace,monospace; font-size:12.5px; color:var(--dim); direction:ltr; }
+  .run-btn { border:none; background:var(--success); color:#fff; border-radius:9px; padding:7px 16px; font-weight:800; font-size:13px; cursor:pointer; }
+  .code-area { width:100%; min-height:190px; border:none; background:var(--code-bg); color:var(--code-text); font-size:14.5px; line-height:1.7; padding:12px; resize:vertical; outline:none; }
+  .out-box { background:var(--term-bg); color:var(--term-text); border-radius:12px; padding:12px; margin-top:10px; font-family:ui-monospace,monospace; font-size:13.5px; min-height:44px; white-space:pre-wrap; direction:ltr; text-align:left; }
+  .preview-frame { width:100%; height:240px; border:2px solid var(--border); border-radius:12px; margin-top:10px; background:#fff; }
+  .lab-target { background:var(--primary-soft); border-radius:12px; padding:12px; font-size:13.5px; line-height:1.7; margin-top:10px; }
+  .terminal { background:var(--term-bg); border-radius:14px; padding:14px; margin-top:12px; min-height:300px; font-family:ui-monospace,monospace; font-size:13.5px; direction:ltr; text-align:left; display:flex; flex-direction:column; }
+  .term-out { color:var(--term-text); white-space:pre-wrap; flex:1; overflow-y:auto; max-height:46vh; }
+  .term-out .p { color:var(--term-dim); }
+  .term-in-line { display:flex; align-items:center; gap:6px; margin-top:10px; border-top:1px solid #262130; padding-top:10px; }
+  .term-ps1 { color:#7bed9f; white-space:nowrap; }
+  .term-input { flex:1; background:none; border:none; outline:none; color:var(--term-text); font-family:inherit; font-size:13.5px; }
+  .chat-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px; display:flex; flex-direction:column; max-height:55vh; }
+  .chat-log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-bottom:8px; }
+  .msg { max-width:85%; padding:10px 13px; border-radius:14px; font-size:14px; line-height:1.7; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--primary); color:var(--on-primary); }
+  .msg.bot { align-self:flex-start; background:var(--surface2); }
+  .chat-in { display:flex; gap:8px; margin-top:10px; }
+  .chat-in input { flex:1; border:2px solid var(--border); border-radius:12px; padding:11px 13px; font-size:14px; background:var(--bg); color:var(--text); outline:none; }
+  .chat-in button { border:none; background:var(--primary); color:var(--on-primary); border-radius:12px; padding:0 18px; font-weight:800; cursor:pointer; }
+  .survey-q { font-size:20px; font-weight:800; margin:14px 0 16px; line-height:1.7; }
+  .survey-opt { display:block; width:100%; text-align:start; border:2px solid var(--border); background:var(--surface); color:var(--text); border-radius:14px; padding:15px; font-size:15px; font-weight:600; cursor:pointer; margin-bottom:10px; }
+  .survey-opt.sel { border-color:var(--primary); background:var(--primary-soft); }
+  .survey-prog { display:flex; gap:6px; margin-bottom:8px; }
+  .survey-prog div { height:6px; flex:1; border-radius:3px; background:var(--surface2); }
+  .survey-prog div.on { background:var(--primary); }
+  .path-node { display:flex; gap:12px; position:relative; padding-bottom:22px; cursor:pointer; }
+  .path-node:last-child { padding-bottom:0; }
+  .path-node::before { content:''; position:absolute; top:30px; right:14px; bottom:0; width:2px; background:var(--border); }
+  .path-node:last-child::before { display:none; }
+  .node-dot { width:30px; height:30px; border-radius:50%; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; z-index:1; }
+  .path-node.current .node-dot { background:var(--primary); color:var(--on-primary); }
+  .node-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px 14px; flex:1; }
+  .node-card .t { font-weight:800; font-size:14px; }
+  .node-card .s { font-size:12px; color:var(--dim); margin-top:3px; line-height:1.6; }
+  .node-card .why { font-size:11px; color:var(--primary); margin-top:5px; font-weight:700; }
+  .settings-row { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px; }
+  .settings-row .l { font-weight:700; font-size:14px; margin-bottom:8px; }
+  .settings-row input { width:100%; border:2px solid var(--border); border-radius:12px; padding:11px 13px; font-size:13.5px; background:var(--bg); color:var(--text); outline:none; direction:ltr; }
+  .hint-txt { font-size:11.5px; color:var(--dim); margin-top:6px; line-height:1.6; }
+  .danger-btn { width:100%; border:none; border-radius:16px; padding:15px; background:var(--danger-soft); color:var(--danger); font-size:14px; font-weight:800; cursor:pointer; margin-top:12px; }
+  .stat-line { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--border); font-size:13.5px; }
+  .stat-line:last-child { border-bottom:none; }
+  .mini-bar { height:7px; background:var(--surface2); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .mini-bar div { height:100%; border-radius:4px; }
+  .done-wrap { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; }
+  .done-emoji { font-size:60px; }
+  .done-title { font-size:25px; font-weight:900; }
+  .done-xp { color:var(--gold); font-size:17px; font-weight:800; }
+  .done-btn { border:none; border-radius:16px; padding:14px 44px; background:var(--primary); color:var(--on-primary); font-size:15px; font-weight:800; cursor:pointer; margin-top:14px; }
 </style>
 </head>
 <body>
 <div class="app">
-
   <div id="home" class="screen active">
     <div class="header">
       <div><h1 id="appTitle"></h1><div class="tagline" id="tagline"></div></div>
       <div class="btns">
         <button class="pill" id="langBtn" onclick="toggleLang()">EN</button>
-        <button class="pill" id="themeBtn" onclick="toggleTheme()">🌓</button>
+        <button class="pill" onclick="toggleTheme()">🌓</button>
+        <button class="pill" onclick="openSettings()">⚙️</button>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><div>🔥</div><div class="n" id="streakN">0</div><div class="l" id="streakL"></div></div>
-      <div class="stat"><div>⚡</div><div class="n" id="xpN">0</div><div class="l" id="xpL"></div></div>
-      <div class="stat" id="goalStat"><div id="goalIcon">🎯</div><div class="n">1</div><div class="l" id="goalL"></div></div>
-    </div>
-    <div class="goal-done" id="goalDone" style="display:none"></div>
-    <div class="welcome" id="welcome">
-      <b id="wTitle"></b><p id="wBody"></p>
-    </div>
-    <div class="section" id="pathsTitle"></div>
-    <div id="pathsList"></div>
+    <div id="levelCard"></div>
+    <div id="planArea"></div>
+    <div class="section" id="domainsTitle"></div>
+    <div class="grid2" id="domainsGrid"></div>
+    <div class="section" id="toolsTitle"></div>
+    <div class="grid2" id="toolsGrid"></div>
   </div>
-
+  <div id="survey" class="screen">
+    <div class="topbar">
+      <button class="exit" onclick="skipSurvey()">✕</button>
+      <div class="bar"><div class="bar-fill" id="surveyBar" style="background:var(--primary)"></div></div>
+    </div>
+    <div id="surveyBody"></div>
+  </div>
   <div id="path" class="screen">
     <div class="topbar">
       <button class="back" onclick="go('home')">←</button>
       <h1 id="pathTitle" style="font-size:20px"></h1>
     </div>
-    <div id="chapters"></div>
+    <div id="domainLessons"></div>
   </div>
-
   <div id="lesson" class="screen">
     <div class="topbar">
       <button class="exit" onclick="confirmExit()">✕</button>
@@ -144,335 +185,875 @@
     </div>
     <div id="lessonBody"></div>
   </div>
-
+  <div id="editor" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="go('home')">←</button>
+      <h1 id="editorTitle" style="font-size:19px"></h1>
+    </div>
+    <div id="editorBody"></div>
+  </div>
+  <div id="terminal" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="go('home')">←</button>
+      <h1 id="termTitle" style="font-size:19px"></h1>
+    </div>
+    <div class="terminal">
+      <div class="term-out" id="termOut"></div>
+      <div class="term-in-line">
+        <span class="term-ps1" id="termPs1">koodr@local:~$</span>
+        <input class="term-input" id="termIn" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+  <div id="ai" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="go('home')">←</button>
+      <h1 style="font-size:19px">🤖 <span id="aiTitle"></span></h1>
+    </div>
+    <div class="chat-box">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-in">
+        <input id="chatIn" placeholder="" autocomplete="off">
+        <button onclick="sendChat()">➤</button>
+      </div>
+    </div>
+    <div class="hint-txt" id="aiHint" style="margin-top:10px"></div>
+  </div>
+  <div id="settings" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="go('home')">←</button>
+      <h1 style="font-size:20px" id="setTitle"></h1>
+    </div>
+    <div class="settings-row">
+      <div class="l" id="aiKeyLabel"></div>
+      <input id="aiKey" type="password" placeholder="sk-...">
+      <div class="hint-txt" id="aiKeyHint"></div>
+    </div>
+    <div class="settings-row">
+      <div class="l" id="statsLabel"></div>
+      <div id="statsBody"></div>
+    </div>
+    <button class="danger-btn" id="resetBtn" onclick="resetAll()"></button>
+  </div>
 </div>
 <script>
-const CUR = {
-  python: {
-    emoji: '🐍', color: '#3776AB',
-    title: { ar: 'بايثون من الصفر', en: 'Python from Zero' },
-    desc: { ar: 'أول خطواتك ف برمجة: المتغيرات، الشروط، والحلقات.', en: 'Your first steps: variables, conditionals, and loops.' },
-    chapters: [
-      { title: { ar: 'الأساسيات', en: 'Basics' }, lessons: [
-        { id: 'py-hello', title: { ar: 'أول برنامج', en: 'Your first program' },
-          theory: { ar: 'ف بايثون كنستعملو الدالة print() باش نطبعو نص على الشاشة. النص كيتكتب بين علامتي تنصيص.',
-                    en: 'In Python you use the print() function to show text on the screen. Text goes inside quotes.' },
-          code: 'print("Hello, world!")',
-          ex: [
-            { k: 'mcq', q: { ar: 'أشمن دالة كنستعملو باش نطبعو نص؟', en: 'Which function prints text?' },
-              opts: [['print()','print()'],['say()','say()'],['show()','show()'],['echo()','echo()']], a: 0,
-              why: { ar: 'print() هي الدالة الرسمية ف بايثون للطباعة.', en: 'print() is the standard Python function for output.' } },
-            { k: 'fill', q: { ar: 'عمّر الفراغ باش تطبع السلام:', en: 'Fill the blank to print the greeting:' },
-              lines: ['___("Salam!")'], a: 'print',
-              why: { ar: 'كنعيطو على print مع النص بين تنصيص.', en: 'We call print with the text in quotes.' } },
-            { k: 'arr', q: { ar: 'رتّب السطور باش يحول البرنامج 2 فهرنهايت ل سيلزيوس و يطبعها.', en: 'Arrange the lines to convert 2 Fahrenheit to Celsius and print it.' },
-              lines: ['fahrenheit = 2', 'celsius = (fahrenheit - 32) * 5 / 9', 'print(celsius)'],
-              why: { ar: 'أولاً كنخزنو القيمة، من بعد كنحسبو، وف الأخير كنطبعو.', en: 'First store the value, then compute, then print.' } }
-          ] },
-        { id: 'py-vars', title: { ar: 'المتغيرات', en: 'Variables' },
-          theory: { ar: 'المتغير كيشوف ل قيمة باش نستعملوها من بعد. ف بايثون ما كنحتاجوش نحددو النوع.',
-                    en: 'A variable stores a value so you can use it later. In Python you never declare a type.' },
-          code: 'name = "Amine"\nage = 25',
-          ex: [
-            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'x = 5\nx = x + 3\nprint(x)',
-              opts: [['8','8'],['5','5'],['3','3'],['53','53']], a: 0,
-              why: { ar: 'x بدات ب 5 ومن بعد ولات 5+3=8.', en: 'x starts at 5, then becomes 5+3=8.' } },
-            { k: 'fill', q: { ar: 'عمّر الفراغ باش تكمل المتغير:', en: 'Fill the blank to complete the variable:' },
-              lines: ['city = ___"Rabat"'], a: '"',
-              why: { ar: 'النص خاصو يكتب بين علامتي تنصيص.', en: 'Text must be wrapped in quotes.' } }
-          ] },
-        { id: 'py-if', title: { ar: 'الشروط if', en: 'Conditionals' },
-          theory: { ar: 'جملة if كتنفذ كود غير إلى كان الشرط صحيح. ف بايثون المسافة البادئة إجبارية.',
-                    en: 'An if statement runs code only when its condition is true. Indentation is required in Python.' },
-          code: 'age = 20\nif age >= 18:\n    print("Adult")',
-          ex: [
-            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'x = 10\nif x > 5:\n    print("big")\nelse:\n    print("small")',
-              opts: [['big','big'],['small','small'],['big small','big small'],['والو','Nothing']], a: 0,
-              why: { ar: '10 > 5 صحيح، إذن كيتنفذ فرع if.', en: '10 > 5 is true, so the if branch runs.' } },
-            { k: 'arr', q: { ar: 'رتّب السطور باش يكون برنامج صحيح:', en: 'Arrange the lines into a valid program:' },
-              lines: ['score = 80', 'if score >= 60:', '    print("Pass")'],
-              why: { ar: 'أولاً المتغير، من بعد الشرط، ومن بعد السطر اللي كيتنفذ بمسافة بادئة.', en: 'Variable first, then the condition, then the indented body.' } }
-          ] },
-        { id: 'py-loops', title: { ar: 'الحلقات loops', en: 'Loops' },
-          theory: { ar: 'حلقة for كتكرر كود على عناصر ديال تسلسل، بحال range.', en: 'A for loop repeats code over the items of a sequence, like range.' },
-          code: 'for i in range(3):\n    print(i)',
-          ex: [
-            { k: 'mcq', q: { ar: 'شنو كيخرج هاد الكود؟', en: 'What does this code print?' }, code: 'for i in range(2):\n    print(i)',
-              opts: [['0 ثم 1','0 then 1'],['1 ثم 2','1 then 2'],['0 ثم 1 ثم 2','0 then 1 then 2'],['2','2']], a: 0,
-              why: { ar: 'range(2) كيعطي 0 و 1 — الأخير مستثنى.', en: 'range(2) yields 0 and 1 — the end is exclusive.' } },
-            { k: 'fill', q: { ar: 'عمّر الفراغ باش تطبع 5 مرات:', en: 'Fill the blank to print 5 times:' },
-              lines: ['for i in ___(5):', '    print("hi")'], a: 'range',
-              why: { ar: 'range(5) كيعطي التسلسل 0..4.', en: 'range(5) produces 0..4.' } }
-          ] }
-      ] }
-    ]
-  },
-  web: {
-    emoji: '🌐', color: '#E34F26',
-    title: { ar: 'HTML و CSS', en: 'HTML & CSS' },
-    desc: { ar: 'ابنِ أول صفحة ويب ليك: الهيكلة ب HTML والتصميم ب CSS.', en: 'Build your first web page: structure with HTML, style with CSS.' },
-    chapters: [
-      { title: { ar: 'أساسيات HTML', en: 'HTML basics' }, lessons: [
-        { id: 'html-tags', title: { ar: 'الوسوم tags', en: 'Tags' },
-          theory: { ar: 'HTML كيتكون من وسوم بحال <p> للفقرة و <h1> للعنوان الكبير. كل وسم عندو بداية ونهاية.',
-                    en: 'HTML is made of tags like <p> for a paragraph and <h1> for a big heading. Tags open and close.' },
-          code: '<h1>My page</h1>\n<p>Salam, world!</p>',
-          ex: [
-            { k: 'mcq', q: { ar: 'أشمن وسم كنستعملو للعنوان الأكبر؟', en: 'Which tag is the biggest heading?' },
-              opts: [['<h1>','<h1>'],['<h6>','<h6>'],['<big>','<big>'],['<title>','<title>']], a: 0,
-              why: { ar: '<h1> هو أعلى مستوى عنوان، و <h6> الأصغر.', en: '<h1> is the top heading level; <h6> the smallest.' } },
-            { k: 'fill', q: { ar: 'عمّر الفراغ باش تسد الفقرة:', en: 'Fill the blank to close the paragraph:' },
-              lines: ['<p>Salam</___>'], a: 'p',
-              why: { ar: 'الوسم كيتسد ب نفس الاسم: </p>.', en: 'A tag closes with its own name: </p>.' } }
-          ] },
-        { id: 'css-colors', title: { ar: 'CSS: الألوان', en: 'CSS: colors' },
-          theory: { ar: 'CSS كيصمم الصفحة. خاصية color كتغير لون النص، و background لون الخلفية.',
-                    en: 'CSS styles the page. The color property sets text color, background sets the backdrop.' },
-          code: 'h1 {\n  color: purple;\n}',
-          ex: [
-            { k: 'mcq', q: { ar: 'أشمن خاصية كتغير لون الخلفية؟', en: 'Which property changes the background?' },
-              opts: [['background-color','background-color'],['color','color'],['font-size','font-size'],['border','border']], a: 0,
-              why: { ar: 'background-color كتحدد لون الخلفية ديال العنصر.', en: 'background-color sets the element backdrop.' } },
-            { k: 'arr', q: { ar: 'رتّب قاعدة CSS صحيحة:', en: 'Arrange a valid CSS rule:' },
-              lines: ['p {', '  color: green;', '}'],
-              why: { ar: 'القاعدة: المحدد، ثم الأقواس بالمحتوى، ثم إغلاق القوس.', en: 'Selector, braces with declarations, then the closing brace.' } }
-          ] }
-      ] }
-    ]
-  }
-};
+'use strict';
 const T = {
-  appName: { ar: 'كودر', en: 'Koodr' }, tagline: { ar: 'تعلّم البرمجة ف 5 دقايق ف اليوم', en: 'Learn to code 5 minutes a day' },
-  streak: { ar: 'سلسلة الأيام', en: 'Day streak' }, xp: { ar: 'نقطة', en: 'XP' }, dailyGoal: { ar: 'الهدف اليومي', en: 'Daily goal' },
-  dailyDone: { ar: 'كمّلت الهدف اليومي! 🎉', en: 'Daily goal complete! 🎉' },
-  welcomeT: { ar: 'مرحبا بيك ف كودر 👋', en: 'Welcome to Koodr 👋' },
-  welcomeB: { ar: 'دروس قصيرة وتفاعلية باش تتعلم البرمجة من الصفر. اختار المسار اللي بغيت وبدا!', en: 'Bite-sized interactive lessons to take you from zero to coder. Pick a path and start!' },
-  paths: { ar: 'المسارات', en: 'Paths' }, start: { ar: 'بدا', en: 'Start' }, next: { ar: 'التالي', en: 'Next' },
-  finish: { ar: 'سالي', en: 'Finish' }, good: { ar: 'مزيان! ✅', en: 'Correct! ✅' }, bad: { ar: 'ماشي هكاك ❌', en: 'Not quite ❌' },
-  lessonDone: { ar: 'كمّلت الدرس!', en: 'Lesson complete!' }, xpEarned: { ar: 'ربحت', en: 'You earned' },
-  backHome: { ar: 'رجع للرئيسية', en: 'Back home' }, progress: { ar: 'التقدم', en: 'Progress' },
-  exercises: { ar: 'تمارين', en: 'exercises' }, chapter: { ar: 'فصل', en: 'Chapter' },
-  arrangeHint: { ar: 'رتّب السطور…', en: 'Arrange the lines…' }, leave: { ar: 'واش بغيت تخرج من الدرس؟', en: 'Leave this lesson?' },
-  yes: { ar: 'خرج', en: 'Leave' }, no: { ar: 'بقا', en: 'Stay' }
+  appName:{ar:'كودر',en:'Koodr'}, tagline:{ar:'منصة تعلم البرمجة بالذكاء الاصطناعي',en:'AI-powered learn-to-code platform'},
+  streak:{ar:'أيام',en:'days'}, xp:{ar:'نقطة',en:'XP'},
+  domains:{ar:'المجالات',en:'Domains'}, tools:{ar:'الأدوات',en:'Tools'},
+  editorT:{ar:'محرر الكود',en:'Code editor'}, terminalT:{ar:'الترمنال',en:'Terminal'}, aiT:{ar:'المساعد الذكي',en:'AI assistant'},
+  settingsT:{ar:'الإعدادات',en:'Settings'}, aiPlan:{ar:'مسارك المخصص',en:'Your path'},
+  start:{ar:'بدا',en:'Start'}, next:{ar:'التالي',en:'Next'}, finish:{ar:'سالي',en:'Finish'},
+  good:{ar:'مزيان! ✅',en:'Correct! ✅'}, bad:{ar:'ماشي هكاك ❌',en:'Not quite ❌'},
+  lessonDone:{ar:'كمّلت الدرس!',en:'Lesson complete!'}, xpEarned:{ar:'ربحت',en:'You earned'},
+  backHome:{ar:'رجع للرئيسية',en:'Back home'}, progress:{ar:'التقدم',en:'Progress'},
+  exercises:{ar:'تمارين',en:'exercises'}, chapter:{ar:'فصل',en:'Chapter'}, lessons:{ar:'دروس',en:'lessons'},
+  arrangeHint:{ar:'رتّب السطور…',en:'Arrange the lines…'}, leave:{ar:'واش بغيت تخرج من الدرس؟ التقدم محفوظ.',en:'Leave this lesson? Progress is saved.'},
+  run:{ar:'شغل ▶',en:'Run ▶'}, output:{ar:'النتيجة',en:'Output'}, labGoal:{ar:'🎯 المطلوب',en:'🎯 Task'},
+  checkLab:{ar:'تحقق من الحل',en:'Check solution'}, labPass:{ar:'🏆 مبروك! حل صحيح +30 XP',en:'🏆 Solved! +30 XP'},
+  labFail:{ar:'النتيجة ماشي هي المطلوبة. عاود!',en:'Output does not match. Try again!'},
+  lvl:{ar:'المستوى',en:'Level'}, toNext:{ar:'باش المستوى الجاي',en:'to next level'},
+  survey1:{ar:'شنو مستواك ف البرمجة؟',en:'What is your coding level?'}, survey2:{ar:'أشمن المجالات بغيتي تتعلم؟ (اختار بزاف)',en:'Which domains? (pick many)'},
+  survey3:{ar:'شنو الهدف ديالك؟',en:'What is your goal?'}, survey4:{ar:'شحال وقت عندك ف اليوم؟',en:'Time per day?'},
+  survey5:{ar:'كيفاش كتفهم مزيان؟',en:'How do you learn best?'},
+  m15:{ar:'15 دقيقة',en:'15 min'}, m30:{ar:'30 دقيقة',en:'30 min'}, m60:{ar:'ساعة+',en:'1h+'},
+  done:{ar:'تسناو',en:'Done'},
+  lvl0:{ar:'مبتدئ تماماً',en:'Total beginner'}, lvl1:{ar:'جربت شوي',en:'Tried a bit'}, lvl2:{ar:'متوسط',en:'Intermediate'}, lvl3:{ar:'متقدم',en:'Advanced'},
+  g1:{ar:'خدمة / مهنة',en:'Career / job'}, g2:{ar:'مشاريع ديالي',en:'My own projects'}, g3:{ar:'دراسة',en:'Studies'}, g4:{ar:'فضول',en:'Curiosity'},
+  s1:{ar:'دروس قصيرة',en:'Short lessons'}, s2:{ar:'كتب الكود بيدك',en:'Writing code by hand'}, s3:{ar:'مشاريع حقيقية',en:'Real projects'},
+  aiOn:{ar:'🤖 المساعد الذكي مفعل',en:'🤖 AI mode active'},
+  aiOff:{ar:'المساعد المحلي مفعل. زيد مفتاح Mistral API ف الإعدادات للذكاء الاصطناعي الكامل.',en:'Local helper active. Add a free Mistral API key in Settings for full AI.'},
+  aiKeyL:{ar:'مفتاح Mistral API (اختياري)',en:'Mistral API key (optional)'},
+  aiKeyH:{ar:'مجاني من console.mistral.ai — فعل به المساعد الذكي وشرح الأخطاء.',en:'Free from console.mistral.ai — unlocks the AI assistant and error explanations.'},
+  statsL:{ar:'إحصائياتك',en:'Your stats'}, accuracy:{ar:'نسبة الصحة',en:'Accuracy'}, answered:{ar:'أجوبة',en:'answers'},
+  reset:{ar:'صفّر كلشي',en:'Reset everything'}, infPractice:{ar:'تمارين لا نهائية',en:'Infinite practice'},
+  bank:{ar:'تمرين متاح',en:'exercises'},
+  planWhy:{ar:'مقترح حسب',en:'Suggested by'}, whyAccuracy:{ar:'أقل نسبة صحة',en:'Lowest accuracy'},
+  whyGoal:{ar:'حسب هدفك',en:'Based on your goal'}, whyInterest:{ar:'من اهتماماتك',en:'From your interests'},
+  whyStart:{ar:'نقطة البداية المناسبة',en:'Right starting point'},
+  surveyDone:{ar:'صاوبنا ليك مسار مخصص! 🎯',en:'Your personalized path is ready! 🎯'},
+  nextUp:{ar:'التالي عندك',en:'Up next'}
 };
-
-let lang = localStorage.getItem('koodr-lang') || 'ar';
-let completed = JSON.parse(localStorage.getItem('koodr-done') || '[]');
-let xp = +(localStorage.getItem('koodr-xp') || 0);
-let streak = +(localStorage.getItem('koodr-streak') || 0);
-let lastDay = localStorage.getItem('koodr-day') || '';
-let cur = { path: null, lesson: null, step: -1, solved: false, sel: null, fill: '', picked: [], shuffled: [] };
-
+const LEVELS = [
+  {min:0, ar:'🥚 بيضة', en:'🥚 Egg'}, {min:100, ar:'🐣 فرخ', en:'🐣 Chick'}, {min:300, ar:'مبرمج صغير 🐣', en:'Junior Coder 🐣'},
+  {min:700, ar:'مبرمج 🧑‍💻', en:'Coder 🧑‍💻'}, {min:1400, ar:'مهندس 🛠️', en:'Engineer 🛠️'},
+  {min:2500, ar:'خبير 🚀', en:'Expert 🚀'}, {min:4000, ar:'أستاذ 🏆', en:'Master 🏆'}
+];
+const CUR = {
+  python: { emoji:'🐍', color:'#3776AB', editor:'python',
+    name:{ar:'بايثون',en:'Python'}, desc:{ar:'من الصفر للحلقات والدوال',en:'Zero to loops & functions'},
+    chapters:[
+      {title:{ar:'الأساسيات',en:'Basics'}, lessons:[
+        {id:'py1', title:{ar:'أول برنامج',en:'First program'},
+          theory:{ar:'ف بايثون كنستعملو print() باش نطبعو نص. النص كيتكتب بين تنصيص.',en:'In Python, print() shows text. Text goes in quotes.'},
+          code:'print("Hello, world!")', ex:[
+            {k:'mcq',t:'print',q:{ar:'أشمن دالة كتطبع؟',en:'Which function prints?'},opts:[['print()','print()'],['say()','say()'],['echo()','echo()']],a:0,why:{ar:'print() هي الدالة الرسمية.',en:'print() is the standard.'}},
+            {k:'fill',t:'print',q:{ar:'عمّر الفراغ:',en:'Fill the blank:'},lines:['___("Salam!")'],a:'print',why:{ar:'كنعيطو على print.',en:'We call print.'}} ]},
+        {id:'py2', title:{ar:'المتغيرات',en:'Variables'},
+          theory:{ar:'المتغير كيخزن قيمة: name = "Amine". بلا نوع ثابت.',en:'A variable stores a value: name = "Amine". No type declaration.'},
+          code:'name = "Amine"\nage = 25\nprint(name, age)', ex:[
+            {k:'mcq',t:'var',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'x = 5\nx = x + 3\nprint(x)',opts:[['8','8'],['5','5'],['53','53']],a:0,why:{ar:'5+3=8.',en:'5+3=8.'}},
+            {k:'fill',t:'var',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['city = ___"Rabat"'],a:'"',why:{ar:'النص بين تنصيص.',en:'Text needs quotes.'}} ]},
+        {id:'py3', title:{ar:'الشروط if',en:'Conditionals'},
+          theory:{ar:'if كتنفذ كود إلى كان الشرط صحيح. المسافة البادئة إجبارية.',en:'if runs code when the condition is true. Indentation is required.'},
+          code:'age = 20\nif age >= 18:\n    print("Adult")', ex:[
+            {k:'mcq',t:'if',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'x = 10\nif x > 5:\n    print("big")\nelse:\n    print("small")',opts:[['big','big'],['small','small']],a:0,why:{ar:'10>5 صحيح.',en:'10>5 is true.'}} ]},
+        {id:'py4', title:{ar:'الحلقات',en:'Loops'},
+          theory:{ar:'for كتكرر على تسلسل بحال range(n) اللي كيعطي 0..n-1.',en:'for repeats over a sequence like range(n) which yields 0..n-1.'},
+          code:'for i in range(3):\n    print(i)', ex:[
+            {k:'mcq',t:'for',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'for i in range(2):\n    print(i)',opts:[['0 و 1','0 then 1'],['1 و 2','1 then 2'],['0 1 2','0 1 2']],a:0,why:{ar:'النهاية مستثناة.',en:'End is exclusive.'}},
+            {k:'fill',t:'for',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['for i in ___(5):','    print("hi")'],a:'range',why:{ar:'range(5) = 0..4.',en:'range(5) = 0..4.'}} ]}
+      ]},
+      {title:{ar:'الدوال',en:'Functions'}, lessons:[
+        {id:'py5', title:{ar:'تعريف دالة',en:'Defining functions'},
+          theory:{ar:'def كتعرّف دالة، و return كيرجع قيمة.',en:'def defines a function, return gives back a value.'},
+          code:'def add(a, b):\n    return a + b\n\nprint(add(2, 3))', ex:[
+            {k:'mcq',t:'func',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'def f(x):\n    return x * 2\nprint(f(4))',opts:[['8','8'],['4','4'],['24','24']],a:0,why:{ar:'4*2=8.',en:'4*2=8.'}},
+            {k:'fill',t:'func',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['___ double(x):','    return x * 2'],a:'def',why:{ar:'def كتعرف دالة.',en:'def defines functions.'}} ]},
+        {id:'py6', title:{ar:'المختبر: أول سكريبت',en:'Lab: first script'},
+          theory:{ar:'كتب سكريبت كيحسب مساحة مستطيل بطول 5 وعرض 3. خزن ف متغيرين وطبع النتيجة (خاص النتيجة تكون 15).',en:'Write a script computing a rectangle area: width 5, height 3. Store in variables and print it (expect 15).'},
+          code:'width = 5\nheight = 3\n# area here', lab:{type:'python', expect:'15'} }
+      ]}
+    ],
+    gen:['pyPrint','pyMath','pyVar','pyIf','pyFor','pyFunc'] },
+  js: { emoji:'🟨', color:'#E8C50E', editor:'js',
+    name:{ar:'جافاسكريبت',en:'JavaScript'}, desc:{ar:'لغة الويب الحية',en:'The language of the web'},
+    chapters:[
+      {title:{ar:'الأساسيات',en:'Basics'}, lessons:[
+        {id:'js1', title:{ar:'console.log',en:'console.log'},
+          theory:{ar:'console.log كتطبع ف الكونسول. let كتعرف متغير.',en:'console.log prints to the console. let declares a variable.'},
+          code:'let name = "Sara";\nconsole.log("Hi " + name);', ex:[
+            {k:'mcq',t:'log',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'let x = 2;\nconsole.log(x * 3);',opts:[['6','6'],['23','23'],['x*3','x*3']],a:0,why:{ar:'2*3=6.',en:'2*3=6.'}},
+            {k:'fill',t:'log',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['___(10);'],a:'console.log',why:{ar:'console.log للطباعة.',en:'console.log prints.'}} ]},
+        {id:'js2', title:{ar:'الدوال السهمية',en:'Arrow functions'},
+          theory:{ar:'const f = (a) => a * 2 هي دالة مختصرة كترجع قيمة.',en:'const f = (a) => a * 2 is a concise function returning a value.'},
+          code:'const double = (x) => x * 2;\nconsole.log(double(5));', ex:[
+            {k:'mcq',t:'var',q:{ar:'شنو كيخرج؟',en:'What prints?'},code:'const f = x => x + 1;\nconsole.log(f(9));',opts:[['10','10'],['9','9'],['x+1','x+1']],a:0,why:{ar:'9+1=10.',en:'9+1=10.'}} ]},
+        {id:'js3', title:{ar:'المختبر: دالة جمع',en:'Lab: sum function'},
+          theory:{ar:'صاوب دالة sum كتقبل جوج أرقام وتطبع مجموعهم. sum(3, 4) خاصها تطبع 7.',en:'Create a sum function taking two numbers and printing their total. sum(3, 4) must print 7.'},
+          code:'function sum(a, b) {\n  // your code\n}\nsum(3, 4);', lab:{type:'js', expect:'7'} }
+      ]},
+      {title:{ar:'التحكم',en:'Control'}, lessons:[
+        {id:'js4', title:{ar:'الشروط والحلقات',en:'If & loops'},
+          theory:{ar:'if/else و for كيخدمو بحال بايثون ولكن بأقواس {}.',en:'if/else and for work like Python but with braces {}.'},
+          code:'for (let i = 0; i < 3; i++) {\n  console.log(i);\n}', ex:[
+            {k:'mcq',t:'if',q:{ar:'شحال مرة كيدور؟',en:'How many iterations?'},code:'for (let i = 0; i < 4; i++) { }',opts:[['4','4'],['3','3'],['∞','∞']],a:0,why:{ar:'من 0 حتى 3 = 4 مرات.',en:'0..3 = 4 times.'}} ]}
+      ]}
+    ],
+    gen:['jsLog','jsMath','jsVar','jsIf'] },
+  html: { emoji:'🌐', color:'#E34F26', editor:'web',
+    name:{ar:'HTML',en:'HTML'}, desc:{ar:'هيكلة صفحات الويب',en:'Structure of web pages'},
+    chapters:[
+      {title:{ar:'الأساسيات',en:'Basics'}, lessons:[
+        {id:'h1', title:{ar:'الوسوم',en:'Tags'},
+          theory:{ar:'HTML من وسوم: <h1> عنوان، <p> فقرة، <a> رابط. كل وسم كيتسد.',en:'HTML is tags: <h1> heading, <p> paragraph, <a> link. Tags close.'},
+          code:'<h1>My page</h1>\n<p>Salam!</p>', ex:[
+            {k:'mcq',t:'tag',q:{ar:'أشمن وسم للعنوان الأكبر؟',en:'Biggest heading?'},opts:[['<h1>','<h1>'],['<h6>','<h6>'],['<title>','<title>']],a:0,why:{ar:'h1 هو الأكبر.',en:'h1 is the largest.'}},
+            {k:'fill',t:'tag',q:{ar:'سد الفقرة:',en:'Close the paragraph:'},lines:['<p>Salam</___>'],a:'p',why:{ar:'</p> كتسد الوسم.',en:'</p> closes it.'}} ]},
+        {id:'h2', title:{ar:'النماذج',en:'Forms'},
+          theory:{ar:'form كتجمع مدخلات: input للنص، button للإرسال.',en:'form collects input: input for text, button to submit.'},
+          code:'<form>\n  <input placeholder="Email">\n  <button>Send</button>\n</form>', ex:[
+            {k:'mcq',t:'tag',q:{ar:'أشمن وسم لحقل نص؟',en:'Tag for a text field?'},opts:[['<input>','<input>'],['<text>','<text>'],['<field>','<field>']],a:0,why:{ar:'input هو الحقل.',en:'input is the field.'}} ]},
+        {id:'h3', title:{ar:'المختبر: بطاقة',en:'Lab: card'},
+          theory:{ar:'صاوب صفحة فيها <h1> مكتوب فيه Koodr و <p> بأي نص. حط "Koodr" داخل الوسم h1.',en:'Build a page with <h1> containing Koodr and a <p> with any text.'},
+          code:'<h1>...</h1>\n<p>...</p>', lab:{type:'web', expectHTML:'Koodr'} }
+      ]}
+    ],
+    gen:['htmlTag','htmlAttr'] },
+  css: { emoji:'🎨', color:'#2965F1', editor:'web',
+    name:{ar:'CSS',en:'CSS'}, desc:{ar:'التصميم والألوان',en:'Styling & colors'},
+    chapters:[
+      {title:{ar:'الأساسيات',en:'Basics'}, lessons:[
+        {id:'c1', title:{ar:'الألوان',en:'Colors'},
+          theory:{ar:'color للنص و background-color للخلفية.',en:'color for text, background-color for backdrop.'},
+          code:'h1 {\n  color: purple;\n  background-color: yellow;\n}', ex:[
+            {k:'mcq',t:'prop',q:{ar:'أشمن خاصية للخلفية؟',en:'Which sets background?'},opts:[['background-color','background-color'],['color','color'],['border','border']],a:0,why:{ar:'background-color.',en:'background-color.'}} ]},
+        {id:'c2', title:{ar:'Flexbox',en:'Flexbox'},
+          theory:{ar:'display: flex كيرص العناصر ف سطر. gap كيحدد الفراغ بيناتهم.',en:'display: flex lays items in a row. gap sets spacing.'},
+          code:'.row {\n  display: flex;\n  gap: 10px;\n}', ex:[
+            {k:'mcq',t:'prop',q:{ar:'أشمن قيمة كترص ف سطر؟',en:'Which lays out in a row?'},opts:[['display: flex','display: flex'],['display: block','display: block'],['float','float']],a:0,why:{ar:'flex كيرص ف سطر.',en:'flex lays a row.'}} ]},
+        {id:'c3', title:{ar:'المختبر: زر أحمر',en:'Lab: red button'},
+          theory:{ar:'صاوب <button> و CSS اللي كيخلي الخلفية ديالو حمراء. كتب background: red داخل قاعدة button.',en:'Make a <button> styled red. Write background: red inside a button rule.'},
+          code:'<button>Click</button>\n<style>\nbutton { }\n</style>', lab:{type:'web', expectCSS:['background']} }
+      ]}
+    ],
+    gen:['cssProp','cssColor'] },
+  git: { emoji:'🔀', color:'#F1502F', editor:'terminal',
+    name:{ar:'Git',en:'Git'}, desc:{ar:'إدارة النسخ والمشاريع',en:'Version control'},
+    chapters:[
+      {title:{ar:'الأساسيات',en:'Basics'}, lessons:[
+        {id:'g1', title:{ar:'init و commit',en:'init & commit'},
+          theory:{ar:'git init كيصاوب مستودع، git add كيحضّر الملفات، git commit كيسجل نسخة. git log كيبين التاريخ. جربهم ف الترمنال!',en:'git init creates a repo, git add stages files, git commit saves a snapshot. git log shows history. Try them in the terminal!'},
+          code:'git init\ngit add index.html\ngit commit -m "first"', ex:[
+            {k:'mcq',t:'cmd',q:{ar:'أشمن أمر كيسجل نسخة؟',en:'Which saves a snapshot?'},opts:[['git commit','git commit'],['git push','git push'],['git save','git save']],a:0,why:{ar:'commit كيسجل النسخة محلياً.',en:'commit saves locally.'}},
+            {k:'fill',t:'cmd',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['git ___ -m "fix"'],a:'commit',why:{ar:'commit مع -m للرسالة.',en:'commit with -m for the message.'}} ]},
+        {id:'g2', title:{ar:'الفروع',en:'Branches'},
+          theory:{ar:'git branch كيصاوب خط عمل منفصل، git checkout كينتقل بيناتهم.',en:'git branch creates a separate line of work, git checkout switches.'},
+          code:'git branch feature\ngit checkout feature', ex:[
+            {k:'mcq',t:'cmd',q:{ar:'أشمن أمر كينتقل لفرع؟',en:'Which switches branch?'},opts:[['git checkout','git checkout'],['git branch','git branch'],['git move','git move']],a:0,why:{ar:'checkout كيبدل الفرع.',en:'checkout switches.'}} ]},
+        {id:'g3', title:{ar:'المختبر: أول commit',en:'Lab: first commit'},
+          theory:{ar:'افتح الترمنال ودير: git init، من بعد git add README.md، و git commit -m "hello".',en:'Open the terminal and run: git init, then git add README.md, then git commit -m "hello".'},
+          code:'git init\ngit add README.md\ngit commit -m "hello"', lab:{type:'terminal', expect:'commit-done'} }
+      ]}
+    ],
+    gen:['gitCmd'] },
+  sec: { emoji:'🔐', color:'#16A085', editor:'terminal',
+    name:{ar:'SSH و HTTPS',en:'SSH & HTTPS'}, desc:{ar:'أمن الشبكات',en:'Network security'},
+    chapters:[
+      {title:{ar:'SSH',en:'SSH'}, lessons:[
+        {id:'s1', title:{ar:'شنو هو SSH؟',en:'What is SSH?'},
+          theory:{ar:'SSH بروتوكول كيخليك تدخل ل سيرفر بعيد بشكل مشفر. الأمر: ssh user@host. المنفذ الافتراضي 22.',en:'SSH securely connects to a remote server, encrypted. Command: ssh user@host. Default port 22.'},
+          code:'ssh amine@203.0.113.10', ex:[
+            {k:'mcq',t:'port',q:{ar:'SSH كيخدم على أشمن منفذ؟',en:'Default SSH port?'},opts:[['22','22'],['80','80'],['443','443']],a:0,why:{ar:'المنفذ 22 هو الافتراضي.',en:'Port 22 by default.'}},
+            {k:'fill',t:'cmd',q:{ar:'عمّر الفراغ:',en:'Fill:'},lines:['___ admin@server1'],a:'ssh',why:{ar:'ssh user@host.',en:'ssh user@host.'}} ]},
+        {id:'s2', title:{ar:'مفاتيح SSH',en:'SSH keys'},
+          theory:{ar:'ssh-keygen كيصاوب جوج مفاتيح: عام (كتعطيه للسيرفر) وخاص (كتبقى عندك وحدة سر).',en:'ssh-keygen creates a public key (for the server) and a private key (yours, secret).'},
+          code:'ssh-keygen -t ed25519\nssh-copy-id user@server', ex:[
+            {k:'mcq',t:'cmd',q:{ar:'أشمن مفتاح كتشاركي؟',en:'Which key do you share?'},opts:[['العام public','Public'],['الخاص private','Private']],a:0,why:{ar:'العام فقط! الخاص سر.',en:'Public only! Private is secret.'}} ]}
+      ]},
+      {title:{ar:'HTTPS',en:'HTTPS'}, lessons:[
+        {id:'s3', title:{ar:'شنو هو HTTPS؟',en:'What is HTTPS?'},
+          theory:{ar:'HTTPS = HTTP + تشفير TLS. كيحمي البيانات ف الطريق. المنفذ 443 والشهادة كتصدر من CA. جرب curl -I https://example.com ف الترمنال.',en:'HTTPS = HTTP + TLS encryption. Protects data in transit. Port 443, certificates from a CA. Try curl -I https://example.com in the terminal.'},
+          code:'curl -I https://example.com', ex:[
+            {k:'mcq',t:'port',q:{ar:'HTTPS كيخدم على أشمن منفذ؟',en:'HTTPS port?'},opts:[['443','443'],['22','22'],['80','80']],a:0,why:{ar:'443 هو منفذ HTTPS.',en:'443 for HTTPS.'}},
+            {k:'mcq',t:'cmd',q:{ar:'أشمن حرف ف العنوان كيبين التشفير؟',en:'Which letter shows encryption?'},opts:[['S','S'],['H','H'],['P','P']],a:0,why:{ar:'S = Secure (TLS).',en:'S = Secure (TLS).'}} ]}
+      ]}
+    ],
+    gen:['secPort','secCmd'] }
+};
+const NAMES = ['Amine','Sara','Yassine','Salma','Omar','Khadija','Mehdi','Aya'];
+const WORDS = ['salam','koodr','code','dev','web','app','hello','world','maroc'];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const GEN = {
+  pyPrint: () => { const w = rnd(WORDS); return { k:'fill', t:'pyPrint',
+    q:{ar:'كمّل باش تطبع '+w, en:'Complete to print '+w}, lines:['___("'+w+'")'], a:'print',
+    why:{ar:'print() كتطبع.',en:'print() prints.'} }; },
+  pyMath: () => { const a=rint(2,12), b=rint(2,9), r=a+b*2;
+    const opts = ord([String(r), String(a*2+b), String((a+b)*2)]);
+    return { k:'mcq', t:'pyMath', q:{ar:'شنو كيخرج؟',en:'What prints?'}, code:'print('+a+' + '+b+' * 2)',
+    opts:opts, a:opts.indexOf(String(r)), why:{ar:'الضرب قبل الجمع.',en:'Multiplication before addition.'} }; },
+  pyVar: () => { const n=rnd(NAMES), x=rint(1,99);
+    const opts = ord([n+' '+x, x+' '+n, n+x]);
+    return { k:'mcq', t:'pyVar', q:{ar:'شنو كيخرج؟',en:'What prints?'}, code:'name = "'+n+'"\nage = '+x+'\nprint(name, age)',
+    opts:opts, a:opts.indexOf(n+' '+x), why:{ar:'print كيطبع بالترتيب.',en:'print outputs in order.'} }; },
+  pyIf: () => { const x=rint(5,50), y=rint(1,4), t=x>y;
+    return { k:'mcq', t:'pyIf', q:{ar:'شنو كيخرج؟',en:'What prints?'}, code:'x = '+x+'\ny = '+y+'\nif x > y:\n    print("big")\nelse:\n    print("small")',
+    opts:[['big','big'],['small','small']], a: t?0:1, why:{ar:x+' > '+y+' هو '+t+'.',en:x+' > '+y+' is '+t+'.'} }; },
+  pyFor: () => { const n=rint(2,6);
+    const opts = ord([String(n), String(n-1), String(n+1)]);
+    return { k:'mcq', t:'pyFor', q:{ar:'شحال مرة كيتنفذ؟',en:'How many iterations?'}, code:'for i in range('+n+'):\n    pass',
+    opts:opts, a:opts.indexOf(String(n)), why:{ar:'range('+n+') = 0..'+(n-1)+'.',en:'range('+n+') = 0..'+(n-1)+'.'} }; },
+  pyFunc: () => { return { k:'fill', t:'pyFunc', q:{ar:'كمّل الكلمة المفتاحية',en:'Complete the keyword'}, lines:['___ add(a, b):','    return a + b'], a:'def',
+    why:{ar:'def كتعرف دالة.',en:'def defines a function.'} }; },
+  jsLog: () => { const w=rnd(WORDS); return { k:'fill', t:'jsLog', q:{ar:'كمّل باش تطبع:',en:'Complete to print:'}, lines:['console.___("'+w+'");'], a:'log',
+    why:{ar:'console.log كتطبع.',en:'console.log prints.'} }; },
+  jsMath: () => { const a=rint(2,10), b=rint(2,10), r=a*b;
+    const opts = ord([String(r), String(a+b), String(b)]);
+    return { k:'mcq', t:'jsMath', q:{ar:'شنو كيخرج؟',en:'What prints?'}, code:'const f = (x) => x * '+b+';\nconsole.log(f('+a+'));',
+    opts:opts, a:opts.indexOf(String(r)), why:{ar:a+'*'+b+'='+r+'.',en:a+'*'+b+'='+r+'.'} }; },
+  jsVar: () => { const n=rint(1,20);
+    return { k:'mcq', t:'jsVar', q:{ar:'شنو النوع ديال النتيجة؟',en:'Type of the result?'}, code:'let x = "'+n+'";\nlet y = x + 1;',
+    opts:[['نص string','string'],['عدد number','number'],['خطأ error','error']], a:0, why:{ar:'النص + رقم = نص.',en:'String + number = string.'} }; },
+  jsIf: () => { const x=rint(1,30), y=rint(1,30), t=x===y;
+    return { k:'mcq', t:'jsIf', q:{ar:'شنو كيخرج؟',en:'What prints?'}, code:'let a = '+x+';\nlet b = '+y+';\nif (a === b) { console.log("eq") } else { console.log("no") }',
+    opts:[['eq','eq'],['no','no']], a: t?0:1, why:{ar:x+' === '+y+' هو '+t+'.',en:x+' === '+y+' is '+t+'.'} }; },
+  htmlTag: () => { const tags=[['<h1>','عنوان كبير','big heading'],['<p>','فقرة','paragraph'],['<a>','رابط','link'],['<img>','صورة','image']];
+    const t=rnd(tags); const others=ord(tags.filter(x=>x!==t));
+    const opts = ord([t[0], others[0][0], others[1][0]]);
+    return { k:'mcq', t:'htmlTag', q:{ar:'أشمن وسم لـ '+t[1]+'؟',en:'Which tag is for '+t[2]+'?'},
+    opts:opts, a:opts.indexOf(t[0]), why:{ar:t[0]+' للـ '+t[1]+'.',en:t[0]+' is '+t[2]+'.'} }; },
+  htmlAttr: () => { const pairs=[['src','الصورة','the image'],['href','الرابط','the link'],['alt','الوصف البديل','alt text']];
+    const p=rnd(pairs); return { k:'fill', t:'htmlAttr', q:{ar:'كمّل الخاصية ديال '+p[1]+':',en:'Complete the attribute of '+p[2]+':'}, lines:['<img ___="pic.jpg">'], a:p[0],
+    why:{ar:p[0]+' ديال '+p[1]+'.',en:p[0]+' belongs to '+p[2]+'.'} }; },
+  cssProp: () => { const pairs=[['color','لون النص','text color'],['background-color','الخلفية','the backdrop'],['font-size','حجم الخط','font size'],['border','الإطار','the border']];
+    const p=rnd(pairs); const other=rnd(pairs.filter(x=>x!==p))[0];
+    const opts = ord([p[0], other, 'margin']);
+    return { k:'mcq', t:'cssProp', q:{ar:'أشمن خاصية لـ '+p[1]+'؟',en:'Which property for '+p[2]+'?'},
+    opts:opts, a:opts.indexOf(p[0]), why:{ar:p[0]+' كتتحكم ف '+p[1]+'.',en:p[0]+' controls '+p[2]+'.'} }; },
+  cssColor: () => { const cols=[['red','أحمر','red'],['blue','أزرق','blue'],['green','أخضر','green'],['purple','بنفسجي','purple']];
+    const c=rnd(cols); return { k:'fill', t:'cssColor', q:{ar:'خلي اللون '+c[1]+':',en:'Make it '+c[2]+':'}, lines:['h1 {','  color: ___;','}'], a:c[0],
+    why:{ar:c[0]+' = '+c[1]+'.',en:c[0]+' = '+c[2]+'.'} }; },
+  gitCmd: () => { const pairs=[['init','تبدا مستودع','start a repo'],['add','تحضر ملفات','stage files'],['commit','تسجل نسخة','save a snapshot'],['log','تشوف التاريخ','view history'],['status','تشوف الحالة','view status']];
+    const p=rnd(pairs); return { k:'fill', t:'gitCmd', q:{ar:'أشمن أمر باش '+p[1]+'؟',en:'Which command to '+p[2]+'?'}, lines:['git ___'], a:p[0],
+    why:{ar:'git '+p[0]+'.',en:'git '+p[0]+'.'} }; },
+  secPort: () => { const pairs=[['22','SSH'],['443','HTTPS'],['80','HTTP']];
+    const p=rnd(pairs); const other=rnd(pairs.filter(x=>x!==p))[0];
+    const opts = ord([p[0], other, '8080']);
+    return { k:'mcq', t:'secPort', q:{ar:'أشمن منفذ ديال '+p[1]+'؟',en:'Port of '+p[1]+'?'},
+    opts:opts, a:opts.indexOf(p[0]), why:{ar:p[1]+' = '+p[0]+'.',en:p[1]+' = '+p[0]+'.'} }; },
+  secCmd: () => { const pairs=[['ssh-keygen','تصاوب مفاتيح SSH','generate SSH keys'],['ssh-copy-id','ترسل المفتاح للسيرفر','install your key on a server'],['curl','تجرب طلب HTTP','test an HTTP request']];
+    const p=rnd(pairs); return { k:'fill', t:'secCmd', q:{ar:'أشمن أمر باش '+p[1]+'؟',en:'Which command to '+p[2]+'?'}, lines:['___'], a:p[0],
+    why:{ar:p[0]+'.',en:p[0]+'.'} }; }
+};
+function ord(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+  return a;
+}
+function bankSize(pid) { return CUR[pid].gen.length * 12000; }
+let lang = localStorage.getItem('k-lang') || 'ar';
+let S = JSON.parse(localStorage.getItem('k-state') || 'null') || {
+  xp:0, streak:0, lastDay:'', done:[], answered:0, correct:0, topic:{}, profile:null, aiKey:'', surveyDone:false, plan:[]
+};
+function save() { localStorage.setItem('k-state', JSON.stringify(S)); }
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const todayStr = () => new Date().toISOString().slice(0, 10);
-
-function save() {
-  localStorage.setItem('koodr-lang', lang);
-  localStorage.setItem('koodr-done', JSON.stringify(completed));
-  localStorage.setItem('koodr-xp', xp);
-  localStorage.setItem('koodr-streak', streak);
-  localStorage.setItem('koodr-day', lastDay);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const todayStr = () => new Date().toISOString().slice(0,10);
+function level() { let l=1; LEVELS.forEach((lv,i)=>{ if(S.xp>=lv.min) l=i+1; }); return l; }
+function levelPct() { const l=level(); const lo=LEVELS[l-1].min; const hi=LEVELS[l]?LEVELS[l].min:lo+1500; return Math.min(100,(S.xp-lo)/(hi-lo)*100); }
+function levelName() { const n=LEVELS[level()-1]; return n[lang] || n.ar; }
+function addXp(n) {
+  S.xp += n;
+  if (S.lastDay !== todayStr()) {
+    const y = new Date(); y.setDate(y.getDate()-1);
+    S.streak = S.lastDay === y.toISOString().slice(0,10) ? S.streak+1 : 1;
+    S.lastDay = todayStr();
+  }
+  save();
 }
-
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  $('langBtn').textContent = lang === 'ar' ? 'EN' : 'ع';
-  renderHome();
+function record(topic, ok) {
+  if (!S.topic[topic]) S.topic[topic] = { a:0, c:0 };
+  S.topic[topic].a++; if (ok) S.topic[topic].c++;
+  S.answered++; if (ok) S.correct++;
+  save();
 }
-
-function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); }
+function toggleLang() { lang = lang==='ar'?'en':'ar'; localStorage.setItem('k-lang', lang); applyLang(); }
 function toggleTheme() {
   document.documentElement.classList.toggle('dark');
-  localStorage.setItem('koodr-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  localStorage.setItem('k-theme', document.documentElement.classList.contains('dark')?'dark':'light');
 }
-if (localStorage.getItem('koodr-theme') === 'dark') document.documentElement.classList.add('dark');
-
+if (localStorage.getItem('k-theme')==='dark') document.documentElement.classList.add('dark');
 function go(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  $('' + name).classList.add('active');
-  window.scrollTo(0, 0);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(name).classList.add('active'); window.scrollTo(0,0);
 }
-
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar'?'rtl':'ltr';
+  $('langBtn').textContent = lang==='ar'?'EN':'ع';
+  renderHome();
+}
 function renderHome() {
   $('appTitle').textContent = T.appName[lang];
   $('tagline').textContent = T.tagline[lang];
-  $('streakN').textContent = streak; $('streakL').textContent = T.streak[lang];
-  $('xpN').textContent = xp; $('xpL').textContent = T.xp[lang];
-  $('goalL').textContent = T.dailyGoal[lang];
-  const goalDone = lastDay === todayStr();
-  $('goalStat').classList.toggle('done', goalDone);
-  $('goalIcon').textContent = goalDone ? '✅' : '🎯';
-  $('goalDone').style.display = goalDone ? 'block' : 'none';
-  if (goalDone) $('goalDone').textContent = T.dailyDone[lang];
-  $('welcome').style.display = completed.length ? 'none' : 'block';
-  $('wTitle').textContent = T.welcomeT[lang]; $('wBody').textContent = T.welcomeB[lang];
-  $('pathsTitle').textContent = T.paths[lang];
-  $('pathsList').innerHTML = Object.entries(CUR).map(([id, p]) => {
-    const total = p.chapters.reduce((n, c) => n + c.lessons.length, 0);
-    const done = p.chapters.flatMap(c => c.lessons).filter(l => completed.includes(id + '/' + l.id)).length;
-    return `<div class="path-card" onclick="openPath('${id}')">
-      <div class="path-emoji" style="background:${p.color}22">${p.emoji}</div>
-      <div class="path-info">
-        <div class="path-title">${p.title[lang]}</div>
-        <div class="path-desc">${p.desc[lang]}</div>
-        <div class="bar"><div class="bar-fill" style="background:${p.color};width:${total ? done / total * 100 : 0}%"></div></div>
-        <div class="path-meta">${T.progress[lang]}: ${done}/${total}</div>
-      </div></div>`;
+  const l = level();
+  $('levelCard').innerHTML = '<div class="level-card"><div class="level-top"><div><div class="level-name">'+T.lvl[lang]+' '+l+' · '+levelName()+'</div><div class="level-sub">'+S.xp+' XP · 🔥 '+S.streak+' '+T.streak[lang]+'</div></div><div class="level-xp"><div class="big">'+levelPct().toFixed(0)+'%</div><div class="sm">'+T.toNext[lang]+'</div></div></div><div class="level-bar"><div style="width:'+levelPct()+'%"></div></div><div class="badges">'+badgesHtml()+'</div></div>';
+  renderPlan();
+  $('domainsTitle').textContent = T.domains[lang];
+  $('domainsGrid').innerHTML = Object.entries(CUR).map(pair => {
+    const id = pair[0], d = pair[1];
+    const total = d.chapters.reduce((n,c)=>n+c.lessons.length,0);
+    const done = d.chapters.flatMap(c=>c.lessons).filter(x=>S.done.includes(id+'/'+x.id)).length;
+    return '<div class="domain-card" onclick="openPath(\''+id+'\')"><div class="em">'+d.emoji+'</div><div class="t">'+d.name[lang]+'</div><div class="d">'+d.desc[lang]+' · '+done+'/'+total+' '+T.lessons[lang]+'</div><div class="mini-bar"><div style="width:'+(total?done/total*100:0)+'%;background:'+d.color+'"></div></div></div>';
   }).join('');
+  $('toolsTitle').textContent = T.tools[lang];
+  const totalBank = Object.keys(CUR).reduce((n,id)=>n+bankSize(id),0);
+  $('toolsGrid').innerHTML =
+    '<div class="domain-card" onclick="openEditor(\'python\')"><div class="em">🐍</div><div class="t">'+T.editorT[lang]+' — Python</div><div class="d">Pyodide runtime</div></div>'
+    + '<div class="domain-card" onclick="openEditor(\'js\')"><div class="em">🟨</div><div class="t">'+T.editorT[lang]+' — JS</div><div class="d">JS console</div></div>'
+    + '<div class="domain-card" onclick="openEditor(\'web\')"><div class="em">🌐</div><div class="t">'+T.editorT[lang]+' — HTML/CSS</div><div class="d">Live preview</div></div>'
+    + '<div class="domain-card" onclick="openTerminal()"><div class="em">⌨️</div><div class="t">'+T.terminalT[lang]+'</div><div class="d">git · ssh · curl · python3</div></div>'
+    + '<div class="domain-card" onclick="openAI()"><div class="em">🤖</div><div class="t">'+T.aiT[lang]+'</div><div class="d">'+(S.aiKey?'Mistral AI':'Local helper')+'</div></div>'
+    + '<div class="domain-card" onclick="openPracticeFor(S.profile&&S.profile.domains&&S.profile.domains[0]||\'python\')"><div class="em">♾️</div><div class="t">'+T.infPractice[lang]+'</div><div class="d">'+totalBank.toLocaleString()+'+ '+T.bank[lang]+'</div></div>';
 }
-
-function lessonOrder(pid) { return CUR[pid].chapters.flatMap(c => c.lessons.map(l => l.id)); }
-
-function openPath(pid) {
-  cur.path = pid;
-  const p = CUR[pid];
-  $('pathTitle').textContent = p.emoji + ' ' + p.title[lang];
-  const order = lessonOrder(pid);
-  $('chapters').innerHTML = p.chapters.map((c, ci) => {
-    const rows = c.lessons.map(l => {
-      const key = pid + '/' + l.id;
-      const done = completed.includes(key);
-      const idx = order.indexOf(l.id);
-      const unlocked = idx === 0 || completed.includes(pid + '/' + order[idx - 1]);
-      return `<div class="lesson-row ${done ? 'done-row' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `openLesson('${l.id}')` : ''}">
-        <div class="dot" style="background:${done ? 'var(--success)' : unlocked ? 'var(--primary-soft)' : 'var(--surface2)'}">${done ? '✓' : unlocked ? '▶' : '🔒'}</div>
-        <div><div class="lesson-title">${l.title[lang]}</div>
-        <div class="lesson-meta">${l.ex.length} ${T.exercises[lang]} · +20 XP</div></div></div>`;
-    }).join('');
-    return `<div class="chapter-label">${T.chapter[lang]} ${ci + 1} · ${c.title[lang]}</div>${rows}`;
+function badgesHtml() {
+  const b = [['🔥',S.streak>=3],['⚡',S.xp>=100],['🎯',S.done.length>=3],['🐍',S.done.some(x=>x.indexOf('python/')===0)],['🟨',S.done.some(x=>x.indexOf('js/')===0)],['🔀',S.done.some(x=>x.indexOf('git/')===0)],['🔐',S.done.some(x=>x.indexOf('sec/')===0)],['🏆',S.xp>=700]];
+  return b.map(x=>'<span class="badge '+(x[1]?'':'off')+'">'+x[0]+'</span>').join('');
+}
+let surveyStep = 0, surveyAns = {};
+function startSurvey() { surveyStep = 0; surveyAns = { domains: [] }; renderSurvey(); go('survey'); }
+function skipSurvey() { S.surveyDone = true; S.profile = S.profile || { level:0, domains:['python','js'], goal:'g1', time:'m30', style:'s1' }; save(); buildPlan(); renderHome(); go('home'); }
+function renderSurvey() {
+  const qs = [
+    { key:'level', t:T.survey1, type:'one', opts:[[0,T.lvl0],[1,T.lvl1],[2,T.lvl2],[3,T.lvl3]] },
+    { key:'domains', t:T.survey2, type:'many', opts:Object.keys(CUR).map(id=>[id, CUR[id].emoji+' '+CUR[id].name[lang]]) },
+    { key:'goal', t:T.survey3, type:'one', opts:[['g1',T.g1],['g2',T.g2],['g3',T.g3],['g4',T.g4]] },
+    { key:'time', t:T.survey4, type:'one', opts:[['m15',T.m15],['m30',T.m30],['m60',T.m60]] },
+    { key:'style', t:T.survey5, type:'one', opts:[['s1',T.s1],['s2',T.s2],['s3',T.s3]] }
+  ];
+  const cur = qs[surveyStep];
+  $('surveyBar').style.width = (surveyStep/qs.length*100)+'%';
+  let html = '<div class="survey-prog">'+qs.map((x,i)=>'<div class="'+(i<=surveyStep?'on':'')+'"></div>').join('')+'</div><div class="survey-q">'+cur.t[lang]+'</div>';
+  html += cur.opts.map(o => {
+    const sel = cur.type==='many' ? surveyAns.domains.indexOf(o[0])>=0 : surveyAns[cur.key]===o[0];
+    return '<button class="survey-opt '+(sel?'sel':'')+'" onclick="surveyPick(\''+cur.key+'\',\''+o[0]+'\',\''+cur.type+'\')">'+o[1]+'</button>';
   }).join('');
+  html += surveyStep === qs.length-1
+    ? '<button class="primary-btn" onclick="finishSurvey()">'+T.done[lang]+'</button>'
+    : '<button class="primary-btn" onclick="nextSurveyQ()" id="surveyNext" disabled>'+T.next[lang]+'</button>';
+  $('surveyBody').innerHTML = html;
+}
+function surveyPick(key, val, type) {
+  if (type==='many') { const i = surveyAns.domains.indexOf(val); if (i>=0) surveyAns.domains.splice(i,1); else surveyAns.domains.push(val); }
+  else surveyAns[key] = val;
+  renderSurvey();
+  const curKey = ['level','domains','goal','time','style'][surveyStep];
+  const filled = curKey==='domains' ? surveyAns.domains.length>0 : !!surveyAns[curKey];
+  const btn = $('surveyNext'); if (btn) btn.disabled = !filled;
+}
+function nextSurveyQ() { surveyStep++; renderSurvey(); }
+function finishSurvey() {
+  S.profile = Object.assign({}, surveyAns); S.surveyDone = true; save(); buildPlan();
+  $('surveyBody').innerHTML = '<div class="done-wrap"><div class="done-emoji">🎯</div><div class="done-title">'+T.surveyDone[lang]+'</div><button class="done-btn" onclick="renderHome(); go(\'home\')">'+T.backHome[lang]+'</button></div>';
+  $('surveyBar').style.width = '100%';
+}
+function weakness(domain) {
+  let worst = null, rate = 2;
+  CUR[domain].gen.forEach(g => {
+    const st = S.topic[g]; if (!st || st.a < 2) return;
+    const r = st.c/st.a; if (r < rate) { rate = r; worst = g; }
+  });
+  return worst;
+}
+function buildPlan() {
+  const p = S.profile; if (!p) return;
+  const doms = (p.domains && p.domains.length ? p.domains : ['python','js']);
+  const ordered = doms.slice().sort((a,b) => {
+    const wa = weakness(a) ? 0 : 1, wb = weakness(b) ? 0 : 1;
+    return (wa - wb) || (doms.indexOf(a) - doms.indexOf(b));
+  });
+  S.plan = ordered.slice(0, 4).map((id, idx) => {
+    const d = CUR[id];
+    const order = lessonOrder(id);
+    const nextIdx = order.map(lid => !S.done.includes(id+'/'+lid)).indexOf(true);
+    const lesson = nextIdx >= 0 ? findLesson(id, order[nextIdx]) : null;
+    let whyKey = 'whyInterest';
+    if (idx === 0 && !S.done.length) whyKey = 'whyStart';
+    else if (weakness(id)) whyKey = 'whyAccuracy';
+    else if (p.goal) whyKey = 'whyGoal';
+    return { id: id, lesson: lesson, whyKey: whyKey };
+  });
+  save();
+}
+function renderPlan() {
+  if (!S.surveyDone) {
+    $('planArea').innerHTML = '<div class="plan-card"><div class="plan-head">🎯 '+(lang==='ar'?'صاوب مسارك':'Build your path')+'</div><div class="step-txt" style="margin-top:8px;color:var(--dim);font-size:13px">'+(lang==='ar'?'جاوب على 5 أسئلة والمحرك الذكي غادي يرسم ليك مسار مخصص.':'Answer 5 questions and the smart engine will draw your personal path.')+'</div><button class="primary-btn" onclick="startSurvey()">'+(lang==='ar'?'بدا الاستبيان':'Start survey')+'</button></div>';
+    return;
+  }
+  $('planArea').innerHTML = '<div class="plan-card"><div class="plan-head">🗺️ '+T.aiPlan[lang]+' <span class="ai-tag">AI</span></div><div class="plan-steps">'+(S.plan||[]).map((s,i)=>{
+    const d = CUR[s.id];
+    const label = s.lesson ? d.emoji+' '+s.lesson.title[lang] : d.emoji+' '+T.infPractice[lang]+' — '+d.name[lang];
+    const click = s.lesson ? "openLesson2('"+s.id+"','"+s.lesson.id+"')" : "openPracticeFor('"+s.id+"')";
+    return '<div class="plan-step" onclick="'+click+'"><div class="step-dot">'+(i+1)+'</div><div><div class="step-txt">'+label+'</div><div class="step-sub">'+T.planWhy[lang]+': '+T[s.whyKey][lang]+'</div></div></div>';
+  }).join('')+'</div><button class="ghost-btn" onclick="startSurvey()">🔁 '+(lang==='ar'?'عاود الاستبيان':'Retake survey')+'</button></div>';
+}
+function lessonOrder(pid) { const out = []; CUR[pid].chapters.forEach(c=>c.lessons.forEach(l=>out.push(l.id))); return out; }
+function findLesson(pid, lid) { let found = null; CUR[pid].chapters.forEach(c=>c.lessons.forEach(l=>{ if(l.id===lid) found = l; })); return found; }
+let cur = { path:null, lesson:null, step:-1, solved:false, sel:null, fill:'', picked:[], shuffled:[], judge:null, practice:false };
+function openPath(pid) {
+  cur.path = pid; cur.practice = false;
+  const d = CUR[pid];
+  $('pathTitle').textContent = d.emoji+' '+d.name[lang];
+  const order = lessonOrder(pid);
+  let html = '<div class="chapter-label">🗺️ '+T.aiPlan[lang]+'</div>';
+  CUR[pid].chapters.forEach(c => {
+    html += '<div class="chapter-label">'+T.chapter[lang]+' · '+c.title[lang]+'</div>';
+    c.lessons.forEach(l => {
+      const key = pid+'/'+l.id; const done = S.done.indexOf(key)>=0;
+      const idx = order.indexOf(l.id);
+      const unlocked = idx===0 || S.done.indexOf(pid+'/'+order[idx-1])>=0;
+      const isCurrent = !done && unlocked;
+      html += '<div class="lesson-row '+(done?'done-row':'')+' '+(unlocked?'':'locked')+'" onclick="'+(unlocked?"openLesson2('"+pid+"','"+l.id+"')":'')+'">'
+        + '<div class="dot" style="'+(done?'background:var(--success)':isCurrent?'background:var(--primary-soft)':'')+'">'+(done?'✓':isCurrent?'▶':'🔒')+'</div>'
+        + '<div><div class="lesson-title">'+l.title[lang]+'</div><div class="lesson-meta">'+l.ex.length+' '+T.exercises[lang]+(l.lab?' · 🧪 lab':'')+'</div></div></div>';
+    });
+  });
+  html += '<button class="ghost-btn" onclick="openPracticeFor(\''+pid+'\')">♾️ '+T.infPractice[lang]+' — '+bankSize(pid).toLocaleString()+'+ '+T.bank[lang]+'</button>';
+  $('domainLessons').innerHTML = html;
   go('path');
 }
-
-function shuffle(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
-
-function openLesson(lid) {
-  cur.lesson = CUR[cur.path].chapters.flatMap(c => c.lessons).find(l => l.id === lid);
-  cur.step = -1; cur.solved = false;
-  renderLesson();
-  go('lesson');
+function openLesson2(pid, lid) {
+  cur.path = pid; cur.lesson = findLesson(pid, lid); cur.practice = false;
+  cur.step = -1; cur.solved = false; renderLesson(); go('lesson');
 }
-
-function confirmExit() {
-  if (confirm(T.leave[lang])) { renderHome(); go('home'); }
-}
-
+function confirmExit() { if (confirm(T.leave[lang])) { renderHome(); go('home'); } }
 function lessonBar() {
-  const n = cur.lesson.ex.length;
-  const pct = cur.step < 0 ? 0.05 : cur.step >= n ? 1 : (cur.step + 1) / (n + 1);
-  $('lessonBar').style.width = (pct * 100) + '%';
+  const n = cur.lesson && cur.lesson.ex ? cur.lesson.ex.length : 1;
+  const pct = cur.step < 0 ? 0.05 : cur.step >= n ? 1 : (cur.step+1)/(n+1);
+  $('lessonBar').style.width = (pct*100)+'%';
 }
-
 function renderLesson() {
   lessonBar();
   const L = cur.lesson;
-  if (cur.step >= L.ex.length) { renderDone(); return; }
+  if (cur.step >= L.ex.length) { if (L.lab) { renderLab(); return; } renderDone(); return; }
   if (cur.step < 0) {
-    $('lessonBody').innerHTML = `
-      <div class="lesson-h">${L.title[lang]}</div>
-      <div class="theory">${L.theory[lang]}</div>
-      ${L.code ? `<pre>${esc(L.code)}</pre>` : ''}
-      <div class="spacer"></div>
-      <button class="primary-btn" onclick="nextStep()">${T.start[lang]}</button>`;
+    $('lessonBody').innerHTML = '<div class="lesson-h">'+L.title[lang]+'</div><div class="theory">'+L.theory[lang]+'</div>'+(L.code?'<pre>'+esc(L.code)+'</pre>':'')+'<div class="spacer"></div><button class="primary-btn" onclick="nextStep()">'+T.start[lang]+'</button>';
     return;
   }
   const ex = L.ex[cur.step];
-  let body = `<div class="prompt">${ex.q[lang]}</div>` + (ex.code ? `<pre>${esc(ex.code)}</pre>` : '');
-  if (ex.k === 'mcq') {
-    body += ex.opts.map((o, i) =>
-      `<button class="opt ${cur.sel === i ? 'sel' : ''}" onclick="pickMcq(${i})">${esc(o[lang])}</button>`).join('');
-  } else if (ex.k === 'fill') {
-    body += `<div class="fill-box">` + ex.lines.map(line => {
+  let html = '<div class="prompt">'+ex.q[lang]+'</div>'+(ex.code?'<pre>'+esc(ex.code)+'</pre>':'');
+  if (ex.k==='mcq') {
+    html += ex.opts.map((o,i)=>'<button class="opt '+(cur.sel===i?'sel':'')+'" onclick="pickMcq('+i+')">'+esc(o[lang])+'</button>').join('');
+  } else if (ex.k==='fill') {
+    html += '<div class="fill-box">'+ex.lines.map(line=>{
       const parts = line.split('___');
-      return `<div class="fill-line"><span class="fill-code">${esc(parts[0] || '')}</span>` +
-        `<input class="fill-input" id="fillIn" value="${esc(cur.fill)}" oninput="cur.fill=this.value" ${cur.solved ? 'disabled' : ''}>` +
-        `<span class="fill-code">${esc(parts[1] || '')}</span></div>`;
-    }).join('') + `</div>`;
+      return '<div class="fill-line"><span class="fill-code">'+esc(parts[0]||'')+'</span><input class="fill-input" value="'+esc(cur.fill)+'" oninput="cur.fill=this.value;updateCheck()" '+(cur.solved?'disabled':'')+'><span class="fill-code">'+esc(parts[1]||'')+'</span></div>';
+    }).join('')+'</div>';
   } else {
-    const remaining = cur.shuffled.filter(l => !cur.picked.includes(l));
-    body += `<div class="arrange-answer">` +
-      (cur.picked.length ? cur.picked.map((line, i) =>
-        `<div class="code-line" onclick="unpick(${i})">${esc(line)}</div>`).join('')
-        : `<div class="hint">${T.arrangeHint[lang]}</div>`) + `</div>` +
-      remaining.map(l => `<div class="pool-item"><div class="code-line" onclick="pickLine('${esc(l).replace(/'/g, "\\'")}')">${esc(l)}</div></div>`).join('');
+    const remaining = cur.shuffled.filter(l=>cur.picked.indexOf(l)<0);
+    html += '<div class="arrange-answer">'+(cur.picked.length
+      ? cur.picked.map((line,i)=>'<div class="code-line" onclick="unpick('+i+')">'+esc(line)+'</div>').join('')
+      : '<div class="hint">'+T.arrangeHint[lang]+'</div>')+'</div>'
+      + remaining.map(l=>'<div class="pool-item"><div class="code-line" onclick="pickLine(this.textContent)">'+esc(l)+'</div></div>').join('');
   }
   if (cur.solved) {
-    const ok = cur.judge === 'good';
-    body += `<div class="feedback ${ok ? 'good' : 'bad'}"><div class="verdict ${ok ? 'good-c' : 'bad-c'}">${ok ? T.good[lang] : T.bad[lang]}</div>
-             <div class="explain">${ex.why[lang]}</div></div>`;
+    const ok = cur.judge==='good';
+    html += '<div class="feedback '+(ok?'good':'bad')+'"><div class="verdict '+(ok?'good-c':'bad-c')+'">'+(ok?T.good[lang]:T.bad[lang])+'</div><div class="explain">'+ex.why[lang]+'</div></div>';
   }
-  body += `<button class="primary-btn" id="checkBtn" onclick="checkEx()">${cur.solved ? (cur.step + 1 < L.ex.length ? T.next[lang] : T.finish[lang]) : (lang === 'ar' ? 'تحقق' : 'Check')}</button>`;
-  $('lessonBody').innerHTML = body;
-  updateCheckDisabled();
+  const btnLabel = cur.solved ? (cur.step+1<L.ex.length ? T.next[lang] : (L.lab?(lang==='ar'?'للمختبر 🧪':'To lab 🧪'):T.finish[lang])) : (lang==='ar'?'تحقق':'Check');
+  html += '<button class="primary-btn" id="checkBtn" onclick="checkEx()">'+btnLabel+'</button>';
+  $('lessonBody').innerHTML = html;
+  updateCheck();
 }
-
-function updateCheckDisabled() {
+function updateCheck() {
+  const b = $('checkBtn');
+  if (!b || cur.solved || !cur.lesson || !cur.lesson.ex) return;
   const ex = cur.lesson.ex[cur.step];
-  if (!ex || cur.solved) return;
+  if (!ex) return;
   let dis = true;
-  if (ex.k === 'mcq') dis = cur.sel === null;
-  else if (ex.k === 'fill') dis = !cur.fill.trim();
-  else dis = cur.picked.length !== ex.lines.length;
-  const b = $('checkBtn'); if (b) b.disabled = dis;
+  if (ex.k==='mcq') dis = cur.sel===null;
+  else if (ex.k==='fill') dis = !cur.fill.trim();
+  else if (ex.k==='arr') dis = cur.picked.length !== ex.lines.length;
+  b.disabled = dis;
 }
-
-function pickMcq(i) { if (cur.solved) return; cur.sel = i; renderLesson(); }
-function pickLine(line) { if (cur.solved) return; cur.picked.push(line); renderLesson(); }
-function unpick(i) { if (cur.solved) return; cur.picked.splice(i, 1); renderLesson(); }
-
+function pickMcq(i) { if (cur.solved) return; cur.sel=i; renderLesson(); }
+function pickLine(t) { if (cur.solved) return; cur.picked.push(t); renderLesson(); }
+function unpick(i) { if (cur.solved) return; cur.picked.splice(i,1); renderLesson(); }
 function judge() {
   const ex = cur.lesson.ex[cur.step];
-  if (ex.k === 'mcq') return cur.sel === ex.a ? 'good' : 'bad';
-  if (ex.k === 'fill') return cur.fill.trim() === ex.a ? 'good' : 'bad';
-  return cur.picked.join('\n') === ex.lines.join('\n') ? 'good' : 'bad';
+  if (ex.k==='mcq') return cur.sel===ex.a?'good':'bad';
+  if (ex.k==='fill') return cur.fill.trim()===ex.a?'good':'bad';
+  return cur.picked.join('\n')===ex.lines.join('\n')?'good':'bad';
 }
-
 function checkEx() {
   const ex = cur.lesson.ex[cur.step];
+  if (ex.k==='mcq' && cur.sel===null) return;
+  if (ex.k==='fill' && !cur.fill.trim()) return;
+  if (ex.k==='arr' && cur.picked.length!==ex.lines.length) return;
   if (!cur.solved) {
-    cur.judge = judge();
-    if (ex.k === 'mcq' && cur.sel === null) return;
-    if (ex.k === 'fill' && !cur.fill.trim()) return;
-    if (ex.k === 'arr' && cur.picked.length !== ex.lines.length) return;
-    cur.solved = true;
-    if (cur.judge === 'good') cur.solvedGood = true; else cur.solvedGood = false;
+    cur.judge = judge(); cur.solved = true;
+    record(cur.practice ? ex.t : (cur.path+':'+(ex.t||'x')), cur.judge==='good');
+    if (cur.practice && cur.judge==='good') addXp(5);
     renderLesson();
-  } else {
-    nextStep();
-  }
+  } else nextStep();
 }
-
 function nextStep() {
   const L = cur.lesson;
-  if (cur.step < 0) { cur.step = 0; cur.sel = null; cur.fill = ''; cur.picked = []; cur.solved = false; cur.shuffled = shuffle(L.ex[0].lines); renderLesson(); return; }
-  cur.step++;
-  cur.sel = null; cur.fill = ''; cur.picked = []; cur.solved = false;
-  if (cur.step < L.ex.length) cur.shuffled = shuffle(L.ex[cur.step].lines);
+  if (cur.practice) { addXp(0); nextGenExercise(); return; }
+  cur.step++; cur.sel=null; cur.fill=''; cur.picked=[]; cur.solved=false;
+  if (cur.step >= 0 && cur.step < L.ex.length) cur.shuffled = shuffle(L.ex[cur.step].lines);
   renderLesson();
 }
-
+function shuffle(a) { return ord(a); }
 function renderDone() {
-  lessonBar();
-  const key = cur.path + '/' + cur.lesson.id;
-  if (!completed.includes(key)) completed.push(key);
-  xp += 20;
-  if (lastDay !== todayStr()) {
-    const y = new Date(); y.setDate(y.getDate() - 1);
-    streak = lastDay === y.toISOString().slice(0, 10) ? streak + 1 : 1;
-    lastDay = todayStr();
-  }
-  save();
-  $('lessonBody').innerHTML = `<div class="done-wrap">
-    <div class="done-emoji">🎉</div>
-    <div class="done-title">${T.lessonDone[lang]}</div>
-    <div class="done-xp">${T.xpEarned[lang]} +20 ⚡</div>
-    <button class="done-btn" onclick="renderHome(); go('home')">${T.backHome[lang]}</button>
-  </div>`;
+  const key = cur.path+'/'+cur.lesson.id;
+  if (S.done.indexOf(key)<0) S.done.push(key);
+  addXp(20); save(); buildPlan();
+  $('lessonBar').style.width = '100%';
+  $('lessonBody').innerHTML = '<div class="done-wrap"><div class="done-emoji">🎉</div><div class="done-title">'+T.lessonDone[lang]+'</div><div class="done-xp">'+T.xpEarned[lang]+' +20 ⚡</div><button class="done-btn" onclick="renderHome(); go(\'home\')">'+T.backHome[lang]+'</button></div>';
 }
-
-applyLang();
+function renderLab() {
+  const lab = cur.lesson.lab;
+  $('lessonBody').innerHTML = '<div class="lesson-h">'+cur.lesson.title[lang]+'</div>'
+    + '<div class="lab-target"><b>'+T.labGoal[lang]+':</b> '+cur.lesson.theory[lang]+'</div>'
+    + '<div class="editor-wrap"><div class="editor-head"><span class="fname">'+(lab.type==='python'?'main.py':lab.type==='js'?'main.js':'index.html')+'</span>'
+    + '<button class="run-btn" onclick="runLab()">'+T.run[lang]+'</button></div>'
+    + '<textarea class="code-area" id="labCode" spellcheck="false">'+esc(cur.lesson.code)+'</textarea></div>'
+    + '<div class="out-box" id="labOut">—</div>'
+    + (lab.type==='web'?'<iframe class="preview-frame" id="labFrame" sandbox="allow-scripts"></iframe>':'')
+    + '<button class="primary-btn" onclick="checkLab()">'+T.checkLab[lang]+'</button>';
+  if (lab.type==='web') $('labFrame').srcdoc = cur.lesson.code;
+}
+async function runLab() {
+  const lab = cur.lesson.lab;
+  const code = $('labCode').value;
+  const out = $('labOut');
+  out.textContent = '…';
+  try {
+    if (lab.type==='python') out.textContent = (await runPython(code)) || '(no output)';
+    else if (lab.type==='js') out.textContent = runJs(code) || '(no output)';
+    else { $('labFrame').srcdoc = code; out.textContent = '(preview updated)'; }
+  } catch (e) { out.textContent = '⚠ ' + e.message; }
+}
+function checkLab() {
+  const lab = cur.lesson.lab;
+  const out = ($('labOut').textContent || '').trim();
+  let ok = false;
+  if (lab.type==='web') ok = lab.expectHTML ? $('labCode').value.indexOf(lab.expectHTML)>=0 : lab.expectCSS.every(x=>$('labCode').value.indexOf(x)>=0);
+  else if (lab.type==='terminal') ok = GIT.commits.length > 0;
+  else ok = out.indexOf(lab.expect)>=0;
+  if (ok) {
+    addXp(30); record(cur.lesson.id, true);
+    const key = cur.path+'/'+cur.lesson.id;
+    if (S.done.indexOf(key)<0) S.done.push(key);
+    save(); buildPlan();
+    $('labOut').textContent = T.labPass[lang];
+    setTimeout(()=>{ renderHome(); go('home'); }, 1400);
+  } else if (lab.type!=='web') {
+    $('labOut').textContent = T.labFail[lang];
+  }
+}
+let pyodide = null, pyLoading = false;
+function loadPyodideRuntime() {
+  return new Promise((res, rej) => {
+    if (pyodide) return res(pyodide);
+    if (pyLoading) return;
+    pyLoading = true;
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+    s.onload = async () => {
+      try { pyodide = await loadPyodide({ indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' }); pyLoading = false; res(pyodide); }
+      catch (e) { pyLoading = false; rej(e); }
+    };
+    s.onerror = () => { pyLoading = false; rej(new Error(lang==='ar'?'ما قدرتش نجيب بايثون — تشيكي على الأنترنيت':'Could not load Python — check internet')); };
+    document.head.appendChild(s);
+  });
+}
+async function runPython(code) {
+  const py = await loadPyodideRuntime();
+  const lines = [];
+  py.setStdout({ batched: t => lines.push(t) });
+  py.setStderr({ batched: t => lines.push(t) });
+  try { await py.runPythonAsync(code); } catch (e) { lines.push(String(e).split('\n').slice(-4).join('\n')); }
+  return lines.join('\n');
+}
+function runJs(code) {
+  const lines = [];
+  const fake = { log: function(){ lines.push(Array.prototype.slice.call(arguments).map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')); },
+    error: function(){ lines.push('⚠ '+Array.prototype.slice.call(arguments).join(' ')); },
+    warn: function(){ lines.push(Array.prototype.slice.call(arguments).join(' ')); } };
+  try { new Function('console', code)(fake); } catch (e) { lines.push('⚠ ' + e.message); }
+  return lines.join('\n');
+}
+const EDITOR_TASKS = {
+  python: { file:'main.py', starter:'name = "Koodr"\nprint("Salam from", name)\n# try: add a for loop printing 1..5\n' },
+  js: { file:'main.js', starter:'const langs = ["python", "js", "css"];\nlangs.forEach(l => console.log("learning " + l));\n' },
+  web: { file:'index.html', starter:'<h1 style="color: purple">Koodr 🚀</h1>\n<p>Edit me and press Run!</p>\n' }
+};
+let curEditor = 'python';
+function openEditor(type) {
+  curEditor = type;
+  const em = { python:'🐍', js:'🟨', web:'🌐' }[type];
+  $('editorTitle').innerHTML = em+' '+T.editorT[lang];
+  const t = EDITOR_TASKS[type];
+  const saved = localStorage.getItem('k-code-'+type) || t.starter;
+  $('editorBody').innerHTML =
+    '<div class="editor-wrap"><div class="editor-head"><span class="fname">'+t.file+'</span>'
+    + '<button class="run-btn" onclick="runEditor()">'+T.run[lang]+'</button></div>'
+    + '<textarea class="code-area" id="edCode" style="min-height:220px" spellcheck="false">'+esc(saved)+'</textarea></div>'
+    + '<div class="out-box" id="edOut">'+T.output[lang]+': —</div>'
+    + (type==='web'?'<iframe class="preview-frame" id="edFrame" sandbox="allow-scripts"></iframe>':'')
+    + '<button class="ghost-btn" onclick="openAI()">🤖 '+(lang==='ar'?'سول المساعد الذكي على هاد الكود':'Ask AI about this code')+'</button>';
+  if (type==='web') $('edFrame').srcdoc = saved;
+  $('edCode').addEventListener('input', function(e){ localStorage.setItem('k-code-'+type, e.target.value); });
+  go('editor');
+}
+async function runEditor() {
+  const code = $('edCode').value;
+  const out = $('edOut');
+  out.textContent = '…';
+  try {
+    if (curEditor==='python') out.textContent = (await runPython(code)) || '(no output)';
+    else if (curEditor==='js') out.textContent = runJs(code) || '(no output)';
+    else { $('edFrame').srcdoc = code; out.textContent = T.output[lang]+': ✓'; }
+  } catch (e) { out.textContent = '⚠ ' + e.message; }
+}
+const GIT = { init:false, staged:[], commits:[], branch:'main' };
+const FS = {
+  '/home/koodr': { type:'dir' },
+  '/home/koodr/README.md': { type:'file', data:'Koodr terminal - try: help, git init, ssh, curl -I https://example.com, python3 print(1+1)' },
+  '/home/koodr/projects': { type:'dir' }
+};
+let cwd = '/home/koodr', sshMode = null, termHist = [];
+function openTerminal() {
+  $('termTitle').textContent = '⌨️ '+T.terminalT[lang];
+  if (!$('termOut').dataset.init) {
+    termHist.push('Koodr terminal — type "help" for commands.');
+    term();
+    $('termOut').dataset.init = '1';
+  }
+  go('terminal');
+  setTimeout(function(){ $('termIn').focus(); }, 100);
+}
+function term() {
+  $('termOut').innerHTML = termHist.map(l=>{
+    if (typeof l === 'object') return '<div class="p">'+esc(l.t)+'</div>';
+    return '<div>'+esc(l)+'</div>';
+  }).join('');
+  $('termOut').scrollTop = 1e9;
+}
+function ps1() { return sshMode ? sshMode.user+'@'+sshMode.host+':~$' : 'koodr@local:'+cwd.split('/').pop()+'$'; }
+async function termExec(raw) {
+  const line = raw.trim(); if (!line) return;
+  termHist.push({ t: ps1()+' '+line });
+  const parts = line.split(/\s+/);
+  const cmd = parts[0], args = parts.slice(1);
+  const out = [];
+  if (sshMode) {
+    if (cmd==='exit') { out.push('Connection closed.'); sshMode = null; }
+    else if (cmd==='ls') out.push('projects  notes.txt');
+    else if (cmd==='cat' && args[0]==='notes.txt') out.push('Server security checklist:\n- key-only SSH auth\n- HTTPS everywhere\n- ufw firewall on');
+    else if (cmd==='cat' && args[0]==='/etc/os-release') out.push('PRETTY_NAME="Ubuntu 24.04 LTS"');
+    else out.push(cmd+': command not found (simulated)');
+  } else if (cmd==='help') {
+    out.push('help ls cd pwd cat echo whoami date clear');
+    out.push('git init|add|commit|log|status|branch');
+    out.push('python3 <code>   ssh user@host   curl -I <url>');
+  } else if (cmd==='clear') { termHist = []; }
+  else if (cmd==='pwd') out.push(cwd);
+  else if (cmd==='whoami') out.push('koodr');
+  else if (cmd==='date') out.push(new Date().toString());
+  else if (cmd==='echo') out.push(args.join(' '));
+  else if (cmd==='ls') {
+    const prefix = cwd === '/' ? '' : cwd + '/';
+    const items = {};
+    Object.keys(FS).forEach(function(p){
+      if (p.indexOf(prefix)===0 && p !== cwd) { const rest = p.slice(prefix.length).split('/')[0]; items[rest + (FS[p].type==='dir'?'/':'')] = 1; }
+    });
+    out.push(Object.keys(items).join('  ') || '(empty)');
+  } else if (cmd==='cd') {
+    let target = args[0] || '/home/koodr';
+    if (target === '..') target = cwd.split('/').slice(0,-1).join('/') || '/';
+    const p = target.charAt(0)==='/' ? target : cwd+'/'+target;
+    if (FS[p] && FS[p].type==='dir') cwd = p; else out.push('cd: '+target+': no such directory');
+  } else if (cmd==='cat') {
+    const p = args[0] ? (args[0].charAt(0)==='/' ? args[0] : cwd+'/'+args[0]) : '';
+    if (FS[p] && FS[p].type==='file') out.push(FS[p].data); else out.push('cat: '+args[0]+': no such file');
+  } else if (cmd==='git') {
+    const sub = args[0];
+    if (sub==='init') { GIT.init = true; out.push('Initialized empty Git repository in '+cwd+'/.git/'); }
+    else if (sub==='add') { if (!GIT.init) out.push('fatal: not a git repository'); else { args.slice(1).forEach(f=>GIT.staged.push(f)); out.push('staged: '+args.slice(1).join(', ')); } }
+    else if (sub==='commit') {
+      if (!GIT.init) out.push('fatal: not a git repository');
+      else if (!GIT.staged.length) out.push('nothing to commit (use git add)');
+      else { GIT.commits.push(args.join(' ')); out.push('['+GIT.branch+' '+Math.random().toString(16).slice(2,9)+'] '+args.slice(1).join(' ')+'\n '+GIT.staged.length+' file(s) changed'); GIT.staged = []; }
+    } else if (sub==='log') out.push(GIT.commits.length ? GIT.commits.map((c,i)=>'commit '+Math.random().toString(16).slice(2,9)+'\n    '+c).join('\n') : 'fatal: no commits yet');
+    else if (sub==='status') out.push(GIT.init ? ('On branch '+GIT.branch+'\n'+(GIT.staged.length?('to be committed:\n  '+GIT.staged.join('\n  ')):'nothing to commit, working tree clean')) : 'fatal: not a git repository');
+    else if (sub==='branch') out.push('* '+GIT.branch);
+    else out.push("git: '"+(sub||'')+"' is not a git command (simulated)");
+  } else if (cmd==='python3' || cmd==='python') {
+    const code = line.slice(line.indexOf(cmd)+cmd.length).trim();
+    if (!code) out.push('python3: pass inline code, e.g. python3 print(1+1)');
+    else { out.push((await runPython(code)) || '(no output)'); }
+  } else if (cmd==='ssh') {
+    const m = (args[0]||'').match(/^(.+)@(.+)$/);
+    if (!m) out.push('usage: ssh user@host');
+    else { out.push('Connecting to '+m[2]+' ... authenticated with ED25519 key.\nWelcome to Ubuntu 24.04 LTS\nLast login: '+new Date().toDateString()); sshMode = { user:m[1], host:m[2] }; }
+  } else if (cmd==='curl') {
+    const url = args.filter(a=>a.indexOf('http')===0)[0] || args[0] || '';
+    if (url.indexOf('https')===0) out.push('HTTP/2 200\nserver: nginx\ndate: '+new Date().toUTCString()+'\n\nTLS 1.3 - TLS_AES_256_GCM_SHA384\ncertificate: valid (Lets Encrypt)\n=> '+url+' is ENCRYPTED (HTTPS, port 443)');
+    else if (url.indexOf('http')===0) out.push('HTTP/1.1 200 OK\n\nWARNING: PLAINTEXT - this is HTTP, not encrypted!\n=> port 80, anyone on the network can read this traffic');
+    else out.push('usage: curl -I https://example.com');
+  } else out.push(cmd+': command not found');
+  out.forEach(l=>termHist.push(l));
+  if (termHist.length > 400) termHist = termHist.slice(-300);
+  term();
+  $('termPs1').textContent = ps1();
+  $('termIn').value = '';
+}
+function openAI() {
+  $('aiTitle').textContent = T.aiT[lang];
+  $('chatIn').placeholder = lang==='ar'?'سول على كود، خطأ، ولا مفهوم…':'Ask about code, errors, concepts…';
+  $('aiHint').textContent = S.aiKey ? T.aiOn[lang] : T.aiOff[lang];
+  if (!$('chatLog').children.length) {
+    botSay(lang==='ar'
+      ? 'أهلا! أنا المساعد ديالك 🤖 سولني على أي مفهوم برمجة، صيفط ليا خطأ، ولا طلب شرح. تقدر تكتب بالدارجة!'
+      : 'Hi! I am your assistant 🤖 Ask me about any coding concept, paste an error, or request an explanation.');
+  }
+  go('ai');
+  setTimeout(function(){ $('chatIn').focus(); }, 100);
+}
+function userSay(t) { const d=document.createElement('div'); d.className='msg user'; d.textContent=t; $('chatLog').appendChild(d); $('chatLog').scrollTop=1e9; }
+function botSay(t) { const d=document.createElement('div'); d.className='msg bot'; d.textContent=t; $('chatLog').appendChild(d); $('chatLog').scrollTop=1e9; }
+function sendChat() {
+  const inp = $('chatIn'); const q = inp.value.trim(); if (!q) return;
+  inp.value = ''; userSay(q);
+  if (S.aiKey) aiReply(q); else localReply(q);
+}
+function localReply(q) {
+  const l = q.toLowerCase();
+  const topics = [
+    [['print','console.log','طبع'], lang==='ar'?'الطباعة: ف بايثون print("x") وف JS console.log("x"). جوج كيطبعو النص ف الشاشة.':'Printing: Python uses print("x"), JS uses console.log("x").'],
+    [['متغير','variable','let','const'], lang==='ar'?'المتغير كيخزن قيمة: x = 5 ف بايثون، let x = 5 ف JS.':'A variable stores a value: x = 5 in Python, let x = 5 in JS.'],
+    [['if','شرط','condition'], lang==='ar'?'if كتنفذ كود إلى كان الشرط صحيح. ف JS خاصك أقواس {}، ف بايثون مسافة بادئة.':'if runs code when true. JS needs braces {}, Python needs indentation.'],
+    [['for','loop','حلقة','حلقات'], lang==='ar'?'الحلقات كتكرر: for i in range(5) ف بايثون، for (let i=0;i<5;i++) ف JS.':'Loops repeat: for i in range(5) in Python, for (let i=0;i<5;i++) in JS.'],
+    [['git','commit','branch'], lang==='ar'?'Git: init باش تبدا، add باش تحضر، commit باش تسجل، log باش تشوف التاريخ. جربهم ف الترمنال!':'Git: init to start, add to stage, commit to save, log for history. Try them in the terminal!'],
+    [['ssh','منفذ','port','https','http'], lang==='ar'?'SSH = منفذ 22، HTTPS = 443، HTTP = 80. SSH كيدخل لسيرفرات، HTTPS كيشفر الويب.':'SSH = port 22, HTTPS = 443, HTTP = 80. SSH connects to servers, HTTPS encrypts the web.'],
+    [['خطأ','error','syntax'], lang==='ar'?'اقرأ آخر سطر من الخطأ — كيقول ليك النوع والسطر. SyntaxError = غلطة كتابة، NameError = متغير ماشي معرف.':'Read the last line of the error — it names the type and line. SyntaxError = typo, NameError = undefined variable.']
+  ];
+  let hit = null;
+  for (let i=0;i<topics.length;i++) { if (topics[i][0].some(k=>l.indexOf(k)>=0)) { hit = topics[i][1]; break; } }
+  if (hit) botSay(hit + '\n\n' + (lang==='ar'?'(المساعد المحلي — زيد مفتاح Mistral API من الإعدادات للذكاء الكامل)':'(Local helper — add a Mistral API key in Settings for full AI)'));
+  else botSay(lang==='ar'
+    ? 'ما فهمتش مزيان 🤔 جرّب كلمة مفتاحية بحال: print، متغير، if، حلقة، git، ssh، خطأ… ولا فعل Mistral API باش نجاوب على أي شي.'
+    : 'Did not catch that 🤔 Try a keyword like: print, variable, if, loop, git, ssh, error… or enable Mistral API to answer anything.');
+}
+async function aiReply(q) {
+  botSay('…');
+  const sysMsg = lang==='ar'
+    ? 'أستاذ برمجة بالدارجة المغربية والعربية. شرح قصير وواضح مع أمثلة كود. تلميذك مستوى '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.'
+    : 'A coding teacher. Short clear explanations with code examples. Student level: '+(S.profile&&S.profile.level!=null?S.profile.level:0)+'.';
+  try {
+    const r = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+S.aiKey },
+      body: JSON.stringify({ model:'mistral-small-latest', messages:[{role:'system',content:sysMsg},{role:'user',content:q}], max_tokens:600 })
+    });
+    const j = await r.json();
+    $('chatLog').lastChild.remove();
+    botSay((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content) || (j.detail || 'API error'));
+  } catch (e) {
+    $('chatLog').lastChild.remove();
+    botSay('⚠ '+(lang==='ar'?'ما قدرتش نوصل للـ API. تشيكي المفتاح ولا الأنترنيت.':'Could not reach the API. Check key or internet.'));
+  }
+}
+function openPractice() { openPracticeFor((S.profile&&S.profile.domains&&S.profile.domains[0])||'python'); }
+function openPracticeFor(pid) {
+  cur.path = pid; cur.practice = true;
+  cur.lesson = { id:'practice-'+pid, title:{ar:'♾️ تمارين لا نهائية',en:'♾️ Infinite practice'}, theory:{ar:'',en:''}, ex:[], gen:true };
+  cur.step = 0; cur.solved = false; cur.sel=null; cur.fill=''; cur.picked=[]; cur.shuffled=[];
+  nextGenExercise();
+  go('lesson');
+}
+function nextGenExercise() {
+  const gName = rnd(CUR[cur.path].gen);
+  const ex = GEN[gName]();
+  ex.t = gName;
+  cur.lesson.ex = [ex]; cur.step = 0; cur.solved = false; cur.sel = null; cur.fill=''; cur.picked=[];
+  cur.shuffled = ex.k==='arr' ? shuffle(ex.lines) : [];
+  renderLesson();
+}
+function openSettings() {
+  $('setTitle').textContent = T.settingsT[lang];
+  $('aiKeyLabel').textContent = T.aiKeyL[lang];
+  $('aiKeyHint').textContent = T.aiKeyH[lang];
+  $('aiKey').value = S.aiKey || '';
+  $('aiKey').onchange = function(e){ S.aiKey = e.target.value.trim(); save(); };
+  $('resetBtn').textContent = T.reset[lang];
+  $('statsLabel').textContent = T.statsL[lang];
+  const acc = S.answered ? Math.round(S.correct/S.answered*100) : 0;
+  let html = Object.keys(S.topic).slice(0,8).map(function(k){
+    const v = S.topic[k]; const r = v.a ? Math.round(v.c/v.a*100) : 0;
+    return '<div class="stat-line"><span class="mono">'+esc(k)+'</span><span>'+r+'% · '+v.a+' '+T.answered[lang]+'</span></div>';
+  }).join('');
+  html += '<div class="stat-line"><b>'+T.accuracy[lang]+'</b><span>'+acc+'% ('+S.correct+'/'+S.answered+')</span></div>';
+  $('statsBody').innerHTML = html;
+  go('settings');
+}
+function resetAll() {
+  if (!confirm(lang==='ar'?'واش متأكد؟ غادي تمحي كلشي.':'Sure? This erases everything.')) return;
+  localStorage.clear(); location.reload();
+}
+window.addEventListener('DOMContentLoaded', function(){
+  document.addEventListener('keydown', function(e){
+    if (e.key==='Enter' && $('terminal').classList.contains('active') && document.activeElement===$('termIn')) termExec($('termIn').value);
+    if (e.key==='Enter' && $('ai').classList.contains('active') && document.activeElement===$('chatIn')) sendChat();
+  });
+  if (!S.surveyDone) setTimeout(startSurvey, 350);
+  applyLang();
+});
 </script>
 </body>
 </html>
